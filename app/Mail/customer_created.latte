@@ -1,0 +1,8 @@
+<p>Dobrý den, {$reservation->customer_name},</p>
+<p>děkujeme za Vaši rezervaci v <strong>{$organization->name}</strong>.</p>
+<ul>
+    <li><strong>Datum:</strong> {$reservation->start_time|date:'d.m.Y'}</li>
+    <li><strong>Čas:</strong> {$reservation->start_time|date:'H:i'} - {$reservation->end_time|date:'H:i'}</li>
+    <li><strong>Stav rezervace:</strong> {$statusText}</li>
+</ul>
+<p>S pozdravem,<br>{$organization->name}</p>

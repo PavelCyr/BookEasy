@@ -1,0 +1,273 @@
+{block headScripts}{/block}
+{block content}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    
+    <nav class="flex mb-8" aria-label="Breadcrumb">
+        <ol class="flex items-center space-x-4">
+            <li>
+                <a n:href=":Front:Home:default" class="text-gray-400 hover:text-gray-500 transition-colors">
+                    <i class="ri-home-line text-lg"></i>
+                </a>
+            </li>
+            <li>
+                <div class="flex items-center">
+                    <i class="ri-arrow-right-s-line text-gray-400 flex-shrink-0 text-lg"></i>
+                    <a n:href="Dashboard:default" class="ml-4 text-sm font-medium text-gray-500 hover:text-gray-700">Dashboard</a>
+                </div>
+            </li>
+            <li>
+                <div class="flex items-center">
+                    <i class="ri-arrow-right-s-line text-gray-400 flex-shrink-0 text-lg"></i>
+                    <span class="ml-4 text-sm font-bold text-gray-900" aria-current="page">{ifset $id}Nastavení organizace{else}Nová organizace{/ifset}</span>
+                </div>
+            </li>
+        </ol>
+    </nav>
+
+    <div class="lg:grid lg:grid-cols-12 lg:gap-x-8">
+        <aside class="py-6 px-2 sm:px-6 lg:col-span-3 lg:py-0 lg:px-0">
+            <nav class="space-y-1">
+                <a n:href="Dashboard:default" class="text-gray-600 hover:bg-gray-50 hover:text-gray-900 group rounded-xl px-3 py-2 flex items-center text-sm font-medium transition-colors">
+                    <i class="ri-arrow-left-line text-gray-400 group-hover:text-gray-500 flex-shrink-0 -ml-1 mr-3 text-lg"></i>
+                    <span class="truncate">Zpět na Dashboard</span>
+                </a>
+
+                <a n:href="Organization:edit $id" class="bg-indigo-50 text-indigo-700 hover:text-indigo-700 group rounded-xl px-3 py-2 flex items-center text-sm font-bold transition-colors mt-2" aria-current="page">
+                    <i class="ri-store-2-line text-indigo-500 group-hover:text-indigo-500 flex-shrink-0 -ml-1 mr-3 text-lg"></i>
+                    <span class="truncate">Nastavení organizace</span>
+                </a>
+
+                {ifset $id}
+                    <a n:href="Reservation:default $id" class="text-gray-600 hover:bg-gray-50 hover:text-gray-900 group rounded-xl px-3 py-2 flex items-center text-sm font-medium transition-colors">
+                        <i class="ri-calendar-check-line text-gray-400 group-hover:text-gray-500 flex-shrink-0 -ml-1 mr-3 text-lg"></i>
+                        <span class="truncate">Spravovat rezervace</span>
+                    </a>
+                {/ifset}
+            </nav>
+        </aside>
+
+        <div class="space-y-6 sm:px-6 lg:col-span-9 lg:px-0">
+            
+            {form organizationForm class => "space-y-6"}
+                
+                <div n:if="$form->hasErrors()" class="mb-6">
+                    <div n:foreach="$form->errors as $error" class="bg-red-50 text-red-700 p-4 rounded-xl text-sm mb-2 font-medium">
+                        <i class="ri-error-warning-line mr-2"></i> {$error}
+                    </div>
+                </div>
+
+                <div class="shadow-sm sm:rounded-2xl bg-white border border-gray-100 overflow-hidden">
+                    <div class="py-6 px-4 sm:p-8">
+                        <div class="md:grid md:grid-cols-3 md:gap-8">
+                            <div class="md:col-span-1">
+                                <h3 class="text-lg font-bold leading-6 text-gray-900">Základní údaje</h3>
+                                <p class="mt-2 text-sm text-gray-500">
+                                    Identifikace organizace a její umístění na webu.
+                                </p>
+                            </div>
+                            
+                            <div class="mt-5 md:col-span-2 md:mt-0">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    <div class="sm:col-span-2">
+                                        <label n:name="name" class="block text-sm font-semibold text-gray-700 mb-1">Název organizace</label>
+                                        <input n:name="name" class="block w-full rounded-xl border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm py-2.5 px-3 bg-gray-50 focus:bg-white transition-colors">
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label n:name="slug" class="block text-sm font-semibold text-gray-700 mb-1">URL odkaz</label>
+                                        <div class="flex rounded-xl shadow-sm">
+                                            <span class="inline-flex items-center px-3 rounded-l-xl border border-r-0 border-gray-300 bg-gray-50 text-gray-500 sm:text-sm">{App\Presentation\Accessory\PublicConsts::DOMAIN}/rezervace/</span>
+                                            <input n:name="slug" class="flex-1 block w-full min-w-0 rounded-none rounded-r-xl border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm py-2.5 px-3 transition-colors">
+                                        </div>
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label n:name="description" class="block text-sm font-semibold text-gray-700 mb-1">Doplňující informace (Popis)</label>
+                                        <textarea n:name="description" rows="4" class="block w-full rounded-xl border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm py-2.5 px-3 bg-gray-50 focus:bg-white transition-colors"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="shadow-sm sm:rounded-2xl bg-white border border-gray-100 overflow-hidden">
+                    <div class="py-6 px-4 sm:p-8">
+                        <div class="md:grid md:grid-cols-3 md:gap-8">
+                            <div class="md:col-span-1">
+                                <h3 class="text-lg font-bold leading-6 text-gray-900">Kontakt a Vzhled</h3>
+                                <p class="mt-2 text-sm text-gray-500">
+                                    Jak vás zákazníci najdou a jak bude vypadat vaše stránka.
+                                </p>
+                            </div>
+                            
+                            <div class="mt-5 md:col-span-2 md:mt-0">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label n:name="email" class="block text-sm font-semibold text-gray-700 mb-1">E-mail</label>
+                                        <input n:name="email" class="block w-full rounded-xl border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm py-2.5 px-3 bg-gray-50 focus:bg-white transition-colors">
+                                    </div>
+                                    <div>
+                                        <label n:name="phone" class="block text-sm font-semibold text-gray-700 mb-1">Telefon</label>
+                                        <input n:name="phone" class="block w-full rounded-xl border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm py-2.5 px-3 bg-gray-50 focus:bg-white transition-colors">
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label n:name="primary_color" class="block text-sm font-semibold text-gray-700 mb-2">Hlavní barva značky</label>
+                                        <div class="flex items-center space-x-3">
+                                            <input n:name="primary_color" class="h-10 w-20 rounded-lg border-0 p-1 shadow-sm ring-1 ring-inset ring-gray-300 cursor-pointer">
+                                        </div>
+                                    </div>
+                                    <div class="sm:col-span-2 pt-4 border-t border-gray-100 mt-2">
+                                        <div class="relative flex items-start">
+                                            <div class="flex h-6 items-center">
+                                                <input n:name="auto_approve_reservations" class="h-5 w-5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-600 cursor-pointer">
+                                            </div>
+                                            <div class="ml-3 text-sm leading-6">
+                                                <label n:name="auto_approve_reservations" class="font-bold text-gray-900 cursor-pointer">Automaticky schvalovat nové rezervace</label>
+                                                <p class="text-gray-500">Pokud je zapnuto, rezervace půjdou rovnou do stavu "Schváleno".</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="shadow-sm sm:rounded-2xl bg-white border border-gray-100 overflow-hidden">
+                    <div class="py-6 px-4 sm:p-8">
+                        <div class="md:grid md:grid-cols-3 md:gap-8">
+                            <div class="md:col-span-1">
+                                <h3 class="text-lg font-bold leading-6 text-gray-900">Dostupné časy</h3>
+                                <p class="mt-2 text-sm text-gray-500">
+                                    Nastavte časové bloky, ve kterých si zákazníci mohou tvořit rezervace.
+                                </p>
+                            </div>
+                            
+                            <div class="mt-5 md:col-span-2 md:mt-0">
+                                <div class="grid grid-cols-1 gap-4">
+                                    {foreach $weekDays as $day}
+                                        <div class="border border-gray-200 rounded-xl bg-gray-50/30 p-4 transition hover:bg-gray-50">
+                                            <div class="flex items-center justify-between mb-4">
+                                                <h4 class="text-sm font-bold text-gray-900 uppercase tracking-wider">
+                                                    {if $day == 'monday'}Pondělí{elseif $day == 'tuesday'}Úterý{elseif $day == 'wednesday'}Středa{elseif $day == 'thursday'}Čtvrtek{elseif $day == 'friday'}Pátek{elseif $day == 'saturday'}Sobota{else}Neděle{/if}
+                                                </h4>
+                                                <button type="button" data-day="{$day}" class="btn-add-row inline-flex items-center text-xs font-bold text-indigo-600 hover:text-indigo-800 transition">
+                                                    <i class="ri-add-line mr-1 text-base"></i> Přidat blok
+                                                </button>
+                                            </div>
+                                            
+                                            <div id="container-{$day}" class="space-y-3">
+                                                {foreach $bookingStructure[$day] as $index => $slot}
+                                                    <div class="entry-row group flex items-center gap-3 animate-in fade-in slide-in-from-top-1">
+                                                        <div class="flex-grow grid grid-cols-2 gap-4">
+                                                            <div class="relative">
+                                                                <div class="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+                                                                    <span class="text-xs font-bold text-gray-400">Od</span>
+                                                                </div>
+                                                                <input type="time" name="booking_fields[{$day}][{$index}][start]" value="{$slot['start']}" 
+                                                                    class="block w-full rounded-xl border-gray-300 py-2 pl-9 text-gray-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                                                            </div>
+                                                            <div class="relative">
+                                                                <div class="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+                                                                    <span class="text-xs font-bold text-gray-400">Do</span>
+                                                                </div>
+                                                                <input type="time" name="booking_fields[{$day}][{$index}][end]" value="{$slot['end']}" 
+                                                                    class="block w-full rounded-xl border-gray-300 py-2 pl-9 text-gray-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                                                            </div>
+                                                        </div>
+                                                        <button type="button" class="btn-remove p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition">
+                                                            <i class="ri-delete-bin-line text-xl"></i>
+                                                        </button>
+                                                    </div>
+                                                {/foreach}
+                                                
+                                                {if empty($bookingStructure[$day])}
+                                                    <div class="no-slots-msg flex flex-col items-center justify-center py-4 border-2 border-dashed border-gray-200 rounded-xl bg-white">
+                                                        <span class="text-xs text-gray-400 font-bold uppercase tracking-wide">V tento den je zavřeno</span>
+                                                    </div>
+                                                {/if}
+                                            </div>
+                                        </div>
+                                    {/foreach}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white px-4 py-5 sm:px-8 border border-gray-100 shadow-sm rounded-2xl flex justify-end gap-3">
+                    <a n:href="Dashboard:default" class="bg-white border border-gray-300 rounded-xl shadow-sm py-2.5 px-5 inline-flex justify-center text-sm font-bold text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors">
+                        Zrušit
+                    </a>
+                    <button n:name="send" class="bg-indigo-600 border border-transparent rounded-xl shadow-sm py-2.5 px-6 inline-flex justify-center text-sm font-bold text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors">
+                        Uložit organizaci
+                    </button>
+                </div>
+
+            {/form}
+        </div>
+    </div>
+</div>
+
+<script n:syntax="off">
+    document.addEventListener('DOMContentLoaded', function() {
+        const createRow = (day) => {
+            const container = document.getElementById(`container-${day}`);
+            const count = container.querySelectorAll('.entry-row').length;
+            
+            const row = document.createElement('div');
+            row.className = 'entry-row group flex items-center gap-3 animate-in fade-in slide-in-from-top-1 mt-3';
+            row.innerHTML = `
+                <div class="flex-grow grid grid-cols-2 gap-4">
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+                            <span class="text-xs font-bold text-gray-400">Od</span>
+                        </div>
+                        <input type="time" name="booking_fields[${day}][${count}][start]" required
+                            class="block w-full rounded-xl border-gray-300 py-2 pl-9 text-gray-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                    </div>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+                            <span class="text-xs font-bold text-gray-400">Do</span>
+                        </div>
+                        <input type="time" name="booking_fields[${day}][${count}][end]" required
+                            class="block w-full rounded-xl border-gray-300 py-2 pl-9 text-gray-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                    </div>
+                </div>
+                <button type="button" class="btn-remove p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition">
+                    <i class="ri-delete-bin-line text-xl"></i>
+                </button>
+            `;
+            return row;
+        };
+
+        // Add Logic
+        document.querySelectorAll('.btn-add-row').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const day = btn.dataset.day;
+                const container = document.getElementById(`container-${day}`);
+                const emptyMsg = container.querySelector('.no-slots-msg');
+                if (emptyMsg) emptyMsg.remove();
+                container.appendChild(createRow(day));
+            });
+        });
+
+        // Remove Logic
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('.btn-remove');
+            if (btn) {
+                const row = btn.closest('.entry-row');
+                const container = row.parentElement;
+                row.remove();
+                
+                if (container.querySelectorAll('.entry-row').length === 0) {
+                    container.innerHTML = `
+                        <div class="no-slots-msg flex flex-col items-center justify-center py-4 border-2 border-dashed border-gray-200 rounded-xl bg-white">
+                            <span class="text-xs text-gray-400 font-bold uppercase tracking-wide">V tento den je zavřeno</span>
+                        </div>
+                    `;
+                }
+            }
+        });
+    });
+</script>
+{/block}

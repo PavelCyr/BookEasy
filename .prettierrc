@@ -1,0 +1,14 @@
+{
+    "semi": false,
+    "singleQuote": true,
+    "tabWidth": 2,
+    "printWidth": 100,
+    "overrides": [
+        {
+            "files": "*.latte",
+            "options": {
+                "parser": "html"
+            }
+        }
+    ]
+}

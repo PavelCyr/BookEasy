@@ -1,0 +1,121 @@
+{* Definice bloků pro layout *}
+{block title}
+    {ifset $id}Úprava organizace{else}Nová organizace{/ifset}
+{/block}
+
+{block subtitle}
+    {ifset $id}
+        Editace profilu firmy a přiřazení odpovědné osoby.
+    {else}
+        Registrace nové firmy do systému.
+    {/ifset}
+{/block}
+
+{block actions}
+    <a n:href="default" class="inline-flex items-center rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 transition-colors">
+        <i class="ri-arrow-left-line mr-2"></i> Zpět na přehled
+    </a>
+{/block}
+
+{block content}
+    <div class="max-w-4xl mx-auto">
+        
+        <div class="bg-white shadow-soft border border-gray-200 rounded-2xl overflow-hidden">
+            
+            <div class="bg-gray-50/50 px-8 py-6 border-b border-gray-100 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                    <i class="ri-building-4-line text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-gray-900">Základní informace a nastavení</h3>
+                    <p class="text-sm font-medium text-gray-500">Vyplňte údaje firmy a přiřaďte manažera, který ji bude spravovat.</p>
+                </div>
+            </div>
+
+            {form organizationForm, class => "px-8 py-8 space-y-8"}
+                
+                <div n:if="$form->hasErrors()" class="rounded-xl bg-red-50 p-4 border border-red-100 mb-6">
+                    <ul class="list-disc pl-5 text-sm font-bold text-red-700 space-y-1">
+                        <li n:foreach="$form->errors as $error">{$error}</li>
+                    </ul>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6">
+
+                    <div class="sm:col-span-2">
+                        <label n:name="name" class="block text-sm font-bold leading-6 text-gray-900 mb-1">Název organizace</label>
+                        <input n:name="name" class="block w-full rounded-xl border-gray-300 py-3 px-4 text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600 sm:text-sm transition-colors bg-gray-50 focus:bg-white" placeholder="např. Kadeřnictví Styl">
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label n:name="slug" class="block text-sm font-bold leading-6 text-gray-900 mb-1">URL adresa podniku (Slug)</label>
+                        <div class="flex rounded-xl shadow-sm border border-gray-300 focus-within:ring-2 focus-within:ring-blue-600 focus-within:border-blue-600 transition-shadow">
+                            <span class="inline-flex items-center px-4 rounded-l-xl border-r border-gray-300 bg-gray-50 text-gray-500 sm:text-sm font-medium">bookeasy.cz/</span>
+                            <input n:name="slug" class="flex-1 block w-full min-w-0 rounded-none rounded-r-xl border-0 py-3 px-4 text-gray-900 bg-white sm:text-sm focus:ring-0" placeholder="kadernictvi-styl">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label n:name="email" class="block text-sm font-bold leading-6 text-gray-900 mb-1">Veřejný e-mail</label>
+                        <input n:name="email" class="block w-full rounded-xl border-gray-300 py-3 px-4 text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600 sm:text-sm transition-colors bg-gray-50 focus:bg-white">
+                    </div>
+
+                    <div>
+                        <label n:name="phone" class="block text-sm font-bold leading-6 text-gray-900 mb-1">Veřejný telefon</label>
+                        <input n:name="phone" class="block w-full rounded-xl border-gray-300 py-3 px-4 text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600 sm:text-sm transition-colors bg-gray-50 focus:bg-white">
+                    </div>
+
+                    <div class="sm:col-span-2 border-t border-gray-100 my-2"></div>
+
+                    <div class="sm:col-span-2">
+                        <label n:name="manager_id" class="block text-sm font-bold leading-6 text-gray-900 mb-1">Odpovědný manažer</label>
+                        <div class="relative">
+                            <select n:name="manager_id" class="appearance-none block w-full rounded-xl border-gray-300 py-3 pl-4 pr-10 text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600 sm:text-sm bg-white font-medium transition-colors cursor-pointer"></select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4">
+                                <i class="ri-arrow-down-s-line text-gray-500"></i>
+                            </div>
+                        </div>
+                        <p class="mt-2 text-xs text-gray-500 font-medium">Vybraný manažer bude mít plný přístup ke správě této organizace.</p>
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label n:name="theme_color" class="block text-sm font-bold leading-6 text-gray-900 mb-2">Hlavní barva značky</label>
+                        <div class="flex items-center space-x-3">
+                            <input n:name="theme_color" class="h-10 w-20 rounded-xl border-0 p-1 shadow-sm ring-1 ring-inset ring-gray-300 cursor-pointer bg-white">
+                        </div>
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label n:name="description" class="block text-sm font-bold leading-6 text-gray-900 mb-1">Popis organizace (volitelné)</label>
+                        <textarea n:name="description" rows="4" class="block w-full rounded-xl border-gray-300 py-3 px-4 text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600 sm:text-sm transition-colors bg-gray-50 focus:bg-white resize-y" placeholder="Krátký popis služeb nebo poznámka..."></textarea>
+                    </div>
+
+                    <div class="sm:col-span-2 border-t border-gray-100 my-2"></div>
+
+                    <div class="sm:col-span-2">
+                        <div class="relative flex items-start p-4 bg-gray-50 rounded-xl border border-gray-100">
+                            <div class="flex h-6 items-center">
+                                <input n:name="auto_approve_reservations" class="h-5 w-5 rounded border-gray-300 text-blue-600 focus:ring-blue-600 cursor-pointer">
+                            </div>
+                            <div class="ml-3 text-sm leading-6">
+                                <label n:name="auto_approve_reservations" class="font-bold text-gray-900 cursor-pointer block">Automaticky schvalovat nové rezervace</label>
+                                <p class="text-gray-500">Pokud je zapnuto, rezervace půjdou rovnou do stavu "Schváleno" bez čekání na potvrzení manažerem.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-gray-100 flex items-center justify-end gap-3">
+                    <a n:href="default" class="text-sm font-bold text-gray-700 hover:text-gray-900 transition-colors px-4 py-2.5 rounded-xl hover:bg-gray-50">Zrušit</a>
+                    <button n:name="save" class="rounded-xl bg-blue-600 px-8 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 transition-all transform active:scale-95">
+                        <i class="ri-save-3-line mr-1.5"></i> {ifset $id}Uložit změny{else}Vytvořit organizaci{/ifset}
+                    </button>
+                </div>
+
+            {/form}
+        </div>
+    </div>
+{/block}
+
+{block headScripts}{/block}

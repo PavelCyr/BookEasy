@@ -1,0 +1,111 @@
+{block headScripts}{/block}
+{block content}
+<div class="bg-gray-50 min-h-screen py-12">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center mb-12">
+            <h1 class="text-3xl font-bold text-gray-900 sm:text-4xl mb-4">
+                Ochrana soukromí a vyloučení odpovědnosti
+            </h1>
+            <p class="text-lg text-gray-600">
+                Informace o zpracování dat v rámci tohoto studentského projektu.
+            </p>
+        </div>
+
+        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-r-xl shadow-sm mb-10">
+            <div class="flex items-start">
+                <div class="flex-shrink-0">
+                    <i class="ri-graduation-cap-fill text-yellow-400 text-3xl"></i>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-bold text-yellow-800">Důležité upozornění: Studentský projekt</h3>
+                    <div class="mt-2 text-yellow-700 text-sm leading-relaxed">
+                        <p class="mb-2">
+                            Tato aplikace (BookEasy) vznikla výhradně jako <strong>studentská práce</strong> za účelem výuky a demonstrace programátorských dovedností.
+                        </p>
+                        <p class="font-bold">
+                            Nejedná se o komerční produkt. Aplikace není určena pro reálný provoz v podnikání.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden">
+            <div class="p-8 sm:p-10 space-y-10">
+
+                <section>
+                    <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                        <i class="ri-shield-cross-line text-blue-600"></i>
+                        1. Vyloučení odpovědnosti
+                    </h2>
+                    <div class="prose text-gray-600 space-y-3 text-sm leading-relaxed">
+                        <p>
+                            Software je poskytován <strong>"tak jak je" (as is)</strong>, bez jakékoli záruky, výslovné nebo předpokládané. Autor nenese žádnou odpovědnost za:
+                        </p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Jakékoli škody vzniklé používáním této aplikace.</li>
+                            <li>Ztrátu, únik nebo poškození dat uložených v databázi.</li>
+                            <li>Dostupnost služby (uptime) nebo její funkčnost.</li>
+                            <li>Ušlý zisk nebo přerušení podnikání v důsledku spoléhání se na tento systém.</li>
+                        </ul>
+                        <p class="font-medium text-gray-800 mt-2">
+                            Používáním této aplikace souhlasíte s tím, že tak činíte na vlastní nebezpečí.
+                        </p>
+                    </div>
+                </section>
+
+                <hr class="border-gray-100">
+
+                <section>
+                    <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                        <i class="ri-database-2-line text-blue-600"></i>
+                        2. Zpracování dat a bezpečnost
+                    </h2>
+                    <div class="prose text-gray-600 space-y-3 text-sm leading-relaxed">
+                        <p>
+                            Jelikož se jedná o testovací verzi, berte na vědomí následující pravidla pro vkládání dat:
+                        </p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Nevkládejte reálná citlivá data:</strong> Nepoužívejte svá skutečná hesla (používejte pouze testovací hesla), rodná čísla, čísla kreditních karet ani jiné citlivé údaje.</li>
+                            <li><strong>Životnost dat:</strong> Databáze může být kdykoliv bez předchozího upozornění promazána nebo resetována do výchozího stavu.</li>
+                            <li><strong>Cookies:</strong> Aplikace používá pouze technické cookies nezbytné pro přihlášení (session). Nepoužíváme žádné sledovací ani reklamní cookies.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <hr class="border-gray-100">
+
+                <section>
+                    <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                        <i class="ri-mail-send-line text-blue-600"></i>
+                        3. Kontakt
+                    </h2>
+                    <p class="text-gray-600 text-sm mb-4">
+                        V případě dotazů ohledně tohoto studentského projektu mě můžete kontaktovat:
+                    </p>
+                    <div class="bg-gray-50 rounded-lg p-4 inline-block border border-gray-200">
+                        <p class="text-sm font-medium text-gray-900">
+                            Autor projektu
+                        </p>
+                        <a href="mailto:pavel.cyrani@student.ossp.cz" class="text-blue-600 hover:underline text-sm block mt-1">
+                            pavel.cyrani@student.ossp.cz
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+            
+            <div class="bg-gray-50 px-8 py-6 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-gray-500">
+                    Naposledy aktualizováno: Listopad 2025
+                </p>
+                <a n:href=":Front:Home:default" class="text-sm font-medium text-blue-600 hover:text-blue-500 flex items-center gap-1 transition-colors">
+                    <i class="ri-arrow-left-line"></i> Zpět na úvodní stránku
+                </a>
+            </div>
+        </div>
+        
+    </div>
+</div>
+{/block}

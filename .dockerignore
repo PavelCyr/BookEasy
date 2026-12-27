@@ -1,0 +1,28 @@
+# 1. Složky závislostí (Kontejner si je instaluje sám)
+vendor/
+node_modules/
+
+# 2. Keš a logy (Chceme, aby kontejner startoval s čistým štítem)
+temp/
+log/
+
+# 3. Git věci
+.git
+.gitignore
+
+# 4. Frontendové a konfigurační soubory (Nette je k běhu nepotřebuje)
+package.json
+package-lock.json
+.prettierrc
+phpsc.xml
+phpstan.neon
+
+# 5. Samotné Docker soubory (Kontejner nepotřebuje svůj vlastní recept)
+Dockerfile
+docker-compose.yml
+
+# 6. Testovací složky (volitelně)
+TestPages/
+
+# 7. Extensions
+.prettierrc

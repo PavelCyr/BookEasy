@@ -1,0 +1,118 @@
+{block headScripts}{/block}
+{block content}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    
+    <nav class="flex mb-8" aria-label="Breadcrumb">
+        <ol class="flex items-center space-x-4">
+            <li>
+                <a n:href=":Front:Home:default" class="text-gray-400 hover:text-gray-500 transition-colors">
+                    <i class="ri-home-line text-lg"></i>
+                </a>
+            </li>
+            <li>
+                <div class="flex items-center">
+                    <i class="ri-arrow-right-s-line text-gray-400 flex-shrink-0 text-lg"></i>
+                    <span class="ml-4 text-sm font-bold text-gray-900" aria-current="page">Můj Profil</span>
+                </div>
+            </li>
+        </ol>
+    </nav>
+
+    <div class="lg:grid lg:grid-cols-12 lg:gap-x-8">
+        <aside class="py-6 px-2 sm:px-6 lg:col-span-3 lg:py-0 lg:px-0">
+            <nav class="space-y-1">
+                <a n:href="default" class="bg-blue-50 text-blue-700 hover:text-blue-700 group rounded-xl px-3 py-2 flex items-center text-sm font-bold transition-colors" aria-current="page">
+                    <i class="ri-user-line text-blue-500 group-hover:text-blue-500 flex-shrink-0 -ml-1 mr-3 text-lg"></i>
+                    <span class="truncate">Přehled profilu</span>
+                </a>
+                <a n:href="reservations" class="text-gray-600 hover:bg-gray-50 hover:text-gray-900 group rounded-xl px-3 py-2 flex items-center text-sm font-medium transition-colors">
+                    <i class="ri-calendar-check-line text-gray-400 group-hover:text-gray-500 flex-shrink-0 -ml-1 mr-3 text-lg"></i>
+                    <span class="truncate">Moje rezervace</span>
+                </a>
+                <a n:href="edit" class="text-gray-600 hover:bg-gray-50 hover:text-gray-900 group rounded-xl px-3 py-2 flex items-center text-sm font-medium transition-colors">
+                    <i class="ri-settings-4-line text-gray-400 group-hover:text-gray-500 flex-shrink-0 -ml-1 mr-3 text-lg"></i>
+                    <span class="truncate">Nastavení účtu</span>
+                </a>
+            </nav>
+        </aside>
+
+        <div class="space-y-6 sm:px-6 lg:col-span-9 lg:px-0">
+            
+            <div class="bg-white shadow-sm rounded-2xl border border-gray-100 overflow-hidden">
+                
+                <div class="pt-8 pb-8 px-4 sm:px-8 border-b border-gray-50">
+                    <div class="sm:flex sm:items-center sm:justify-between">
+                        <div class="sm:flex-1">
+                            <h1 class="text-3xl font-bold text-gray-900">{$userData->first_name} {$userData->last_name}</h1>
+                            <p class="text-sm text-gray-500 mt-1">{$userData->email}</p>
+                            
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                {var $role = $userData->role ?? 'user'}
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider
+                                    {if $role === 'admin'}bg-purple-100 text-purple-800
+                                    {elseif $role === 'manager'}bg-blue-100 text-blue-800
+                                    {else}bg-gray-100 text-gray-800{/if}">
+                                    {$role}
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-5 sm:mt-0 sm:ml-6 flex flex-wrap gap-3">
+                            {if $role !== 'admin'}
+                                {if $role === 'manager'}
+                                    <a n:href="SwitchToUser! $userData->id" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-xl text-gray-700 bg-white hover:bg-gray-50 transition-colors">
+                                        <i class="ri-user-line mr-2"></i> Změnit na Uživatele
+                                    </a>
+                                {else}
+                                    <a n:href="SwitchToManager! $userData->id" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-xl text-gray-700 bg-white hover:bg-gray-50 transition-colors">
+                                        <i class="ri-briefcase-line mr-2"></i> Změnit na Manažera
+                                    </a>
+                                {/if}
+                            {/if}
+
+                            <a n:href="edit" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-bold rounded-xl text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-blue-600/20">
+                                <i class="ri-edit-line mr-2"></i> Upravit
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="py-8 px-4 sm:px-8">
+                    <h3 class="text-lg font-bold text-gray-900 mb-6">Osobní údaje</h3>
+                    <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 md:grid-cols-3">
+                        
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                            <dt class="text-xs font-bold text-gray-500 uppercase tracking-wide">Email</dt>
+                            <dd class="mt-1 text-sm font-medium text-gray-900">{$userData->email}</dd>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                            <dt class="text-xs font-bold text-gray-500 uppercase tracking-wide">Telefon</dt>
+                            <dd class="mt-1 text-sm font-medium text-gray-900">{$userData->phone ?? 'Neuvedeno'}</dd>
+                        </div>
+
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                            <dt class="text-xs font-bold text-gray-500 uppercase tracking-wide">Město</dt>
+                            <dd class="mt-1 text-sm font-medium text-gray-900">{$userData->city ?? 'Neuvedeno'}</dd>
+                        </div>
+
+                        <div class="bg-gray-50 p-4 rounded-xl sm:col-span-2 border border-gray-100">
+                            <dt class="text-xs font-bold text-gray-500 uppercase tracking-wide">Adresa</dt>
+                            <dd class="mt-1 text-sm font-medium text-gray-900">{$userData->address ?? 'Neuvedeno'}</dd>
+                        </div>
+
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                            <dt class="text-xs font-bold text-gray-500 uppercase tracking-wide">Datum narození</dt>
+                            <dd class="mt-1 text-sm font-medium text-gray-900">
+                                {if $userData->birth_date}{$userData->birth_date|date:'d.m.Y'}{else}Neuvedeno{/if}
+                            </dd>
+                        </div>
+
+                    </dl>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{/block}

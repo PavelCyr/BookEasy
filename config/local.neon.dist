@@ -1,0 +1,21 @@
+database:
+	# SQLite database source location
+	dsn: 'sqlite:%rootDir%/data/db.sqlite'
+	user: 'root'
+	password: 'root'
+	options:
+		lazy: yes
+
+
+parameters:
+    adminEmail: 'admin@localhost.cz'
+
+
+mail:
+    # Nastavení SMTP serveru (výchozí je false, což používá nespolehlivou PHP funkci mail())
+    smtp: true
+    host: 'smtp.wedos.net'      # Příklad: Wedos (nebo smtp.seznam.cz, smtp.gmail.com)
+    port: 465                   # Port (465 pro SSL, 587 pro TLS)
+    username: 'rezervace@tvujweb.cz' # E-mailová adresa, ze které se odesílá
+    password: 'TvojeTajneHeslo'      # Heslo k e-mailové schránce
+    secure: ssl                 # 'ssl' nebo 'tls' (podle toho, co vyžaduje poskytovatel)

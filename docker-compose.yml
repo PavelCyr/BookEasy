@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  # 1. Webový server s tvou Nette aplikací
+  web:
+    # TADY JE TA HLAVNÍ ZMĚNA: Místo "build: ." řekneme, ať si to stáhne z Hubu
+    image: pavel/bookeasy:latest # Změň na v1, pokud používáš v1
+    container_name: bookeasy-web
+    restart: always # Super pro VPS: když se server restartuje, appka se sama zapne
+    network_mode: 'host' # Použij host network pro přímý přístup k portům bez mapování
+    ports:
+      - '80:80'
+    depends_on:
+      - db
+
+  # 2. Databázový server
+  db:
+    image: mariadb:10.11
+    container_name: bookeasy-db
+    restart: always
+    ports:
+      - '127.0.0.1:3306:3306' # Pro vývoj je fajn mít přístup k databázi zvenčí, ale v produkci to radši vypni
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password_123
+      MYSQL_DATABASE: bookeasy_db
+      MYSQL_USER: bookeasy_user
+      MYSQL_PASSWORD: secret_password
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./data/mysql.sql:/docker-entrypoint-initdb.d/init.sql
+    # ÚMYSLNĚ CHYBÍ porty 3306: V produkci je bezpečnější nechat databázi schovanou jen pro Docker síť
+
+  # 3. Adminer - Nástroj pro správu databáze
+  adminer:
+    image: adminer
+    container_name: bookeasy-adminer
+    restart: always
+    ports:
+      - '8081:8080' # Adminer najdeš na tvojedomena.cz:8081
+    depends_on:
+      - db
+
+volumes:
+  db_data:

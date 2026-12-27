@@ -1,0 +1,125 @@
+{* Definice obsahu pro hlavičku v layoutu *}
+{block title}Správa uživatelů{/block}
+{block subtitle}Přehled registrovaných účtů, jejich rolí a kontaktů.{/block}
+
+{* Tlačítko se propíše do pravého horního rohu v layoutu *}
+{block actions}
+    <a n:href="edit" class="inline-flex items-center rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 transition-colors shadow-blue-600/30">
+        <i class="ri-user-add-line mr-2"></i> Přidat uživatele
+    </a>
+{/block}
+
+{block content}
+    <div class="bg-white rounded-t-2xl border border-gray-200 border-b-0 p-4 sm:flex sm:items-center sm:justify-between gap-4 shadow-sm">
+        
+    </div>
+
+    <div class="bg-white border border-gray-200 rounded-b-2xl shadow-soft overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Uživatel</th>
+                        <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Kontakt</th>
+                        <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Město</th>
+                        <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Role</th>
+                        <th scope="col" class="relative px-6 py-4"><span class="sr-only">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    {foreach $users as $userData}
+                    <tr class="hover:bg-gray-50 transition-colors group">
+                        
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0 h-10 w-10">
+                                    <div class="h-10 w-10 rounded-full flex items-center justify-center text-white font-bold text-sm shadow-sm
+                                        {if $userData->role === 'admin'}
+                                            bg-gradient-to-br from-purple-500 to-indigo-600
+                                        {elseif $userData->role === 'manager'}
+                                            bg-gradient-to-br from-blue-500 to-cyan-500
+                                        {else}
+                                            bg-gradient-to-br from-gray-400 to-gray-500
+                                        {/if}">
+                                        {$userData->first_name|substr:0,1|upper}{$userData->last_name|substr:0,1|upper}
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <div class="text-sm font-bold text-gray-900">{$userData->first_name} {$userData->last_name}</div>
+                                    <div class="text-xs text-gray-500 font-medium mt-0.5">ID: #{$userData->id}</div>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm font-medium text-gray-900"><a href="mailto:{$userData->email}" class="hover:text-blue-600 transition-colors">{$userData->email}</a></div>
+                            <div class="text-xs text-gray-500 mt-0.5">{$userData->phone ?? 'Neuvedeno'}</div>
+                        </td>
+
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-gray-900 font-medium">{$userData->city ?? 'Neuvedeno'}</div>
+                        </td>
+
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="inline-flex items-center rounded-lg px-2.5 py-1 text-xs font-bold uppercase tracking-wider ring-1 ring-inset border-0
+                                {if $userData->role === 'admin'}
+                                    bg-purple-50 text-purple-700 ring-purple-600/20
+                                {elseif $userData->role === 'manager'}
+                                    bg-blue-50 text-blue-700 ring-blue-600/20
+                                {else}
+                                    bg-gray-50 text-gray-600 ring-gray-500/20
+                                {/if}">
+                                {$userData->role}
+                            </span>
+                        </td>
+
+                        <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                            {if $userData->id !== $currentUserId}
+                            <div class="flex justify-end gap-3 opacity-60 group-hover:opacity-100 transition-opacity">
+                                <a n:href="edit $userData->id" class="text-gray-400 hover:text-blue-600 transition-colors p-1.5 rounded-lg hover:bg-blue-50" title="Upravit">
+                                    <i class="ri-pencil-line text-lg"></i>
+                                </a>
+                                <a n:href="delete! $userData->id" 
+                                   class="text-gray-400 hover:text-red-600 transition-colors p-1.5 rounded-lg hover:bg-red-50" 
+                                   title="Smazat"
+                                   onclick="return confirm('Opravdu chcete smazat uživatele {$userData->first_name} {$userData->last_name}?');">
+                                    <i class="ri-delete-bin-line text-lg"></i>
+                                </a>
+                            </div>
+                            {/if}
+                        </td>
+                    </tr>
+                    {/foreach}
+                </tbody>
+            </table>
+
+            {if empty($users)}
+            <div class="text-center py-16 bg-white">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gray-50 mb-4 border border-gray-100">
+                    <i class="ri-user-search-line text-3xl text-gray-400"></i>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900">Žádní uživatelé</h3>
+                <p class="mt-1 text-sm text-gray-500 max-w-sm mx-auto">V databázi zatím nejsou žádní uživatelé nebo neodpovídají nastavenému filtru.</p>
+                <div class="mt-6">
+                    <a n:href="edit" class="inline-flex items-center rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-blue-500 transition-colors">
+                        <i class="ri-add-line mr-2"></i> Vytvořit prvního uživatele
+                    </a>
+                </div>
+            </div>
+            {/if}
+        </div>
+
+        {if !empty($users)}
+        <div class="bg-gray-50 px-6 py-4 border-t border-gray-200 flex items-center justify-between">
+            <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+                <div>
+                    <p class="text-sm text-gray-700 font-medium">
+                        Zobrazeno <span class="font-bold">1</span> až <span class="font-bold">{count($users)}</span> z <span class="font-bold">{count($users)}</span> výsledků
+                    </p>
+                </div>
+            </div>
+        </div>
+        {/if}
+    </div>
+{/block}
+{block headScripts}{/block}

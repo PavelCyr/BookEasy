@@ -1,0 +1,146 @@
+{block headScripts}{/block}
+{block content}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    
+    <nav class="flex mb-8" aria-label="Breadcrumb">
+        <ol class="flex items-center space-x-4">
+            <li>
+                <a n:href=":Front:Home:default" class="text-gray-400 hover:text-gray-500">
+                    <i class="ri-home-line text-lg"></i>
+                </a>
+            </li>
+            <li>
+                <div class="flex items-center">
+                    <i class="ri-arrow-right-s-line text-gray-400 flex-shrink-0 text-lg"></i>
+                    <a n:href="default" class="ml-4 text-sm font-medium text-gray-500 hover:text-gray-700">Můj Profil</a>
+                </div>
+            </li>
+            <li>
+                <div class="flex items-center">
+                    <i class="ri-arrow-right-s-line text-gray-400 flex-shrink-0 text-lg"></i>
+                    <span class="ml-4 text-sm font-bold text-gray-900" aria-current="page">Upravit</span>
+                </div>
+            </li>
+        </ol>
+    </nav>
+
+    <div class="lg:grid lg:grid-cols-12 lg:gap-x-8">
+        <aside class="py-6 px-2 sm:px-6 lg:col-span-3 lg:py-0 lg:px-0">
+            <nav class="space-y-1">
+                <a n:href="default" class="text-gray-600 hover:bg-gray-50 hover:text-gray-900 group rounded-xl px-3 py-2 flex items-center text-sm font-medium transition-colors">
+                    <i class="ri-user-line text-gray-400 group-hover:text-gray-500 flex-shrink-0 -ml-1 mr-3 text-lg"></i>
+                    <span class="truncate">Přehled profilu</span>
+                </a>
+                <a n:href="reservations" class="text-gray-600 hover:bg-gray-50 hover:text-gray-900 group rounded-xl px-3 py-2 flex items-center text-sm font-medium transition-colors">
+                    <i class="ri-calendar-check-line text-gray-400 group-hover:text-gray-500 flex-shrink-0 -ml-1 mr-3 text-lg"></i>
+                    <span class="truncate">Moje rezervace</span>
+                </a>
+                <a n:href="edit" class="bg-blue-50 text-blue-700 hover:text-blue-700 group rounded-xl px-3 py-2 flex items-center text-sm font-bold transition-colors" aria-current="page">
+                    <i class="ri-settings-4-line text-blue-500 group-hover:text-blue-500 flex-shrink-0 -ml-1 mr-3 text-lg"></i>
+                    <span class="truncate">Nastavení účtu</span>
+                </a>
+            </nav>
+        </aside>
+
+        <div class="space-y-6 sm:px-6 lg:col-span-9 lg:px-0">
+            
+            {form profileForm}
+                <div n:if="$form->hasErrors()" class="mb-6">
+                    <div n:foreach="$form->errors as $error" class="bg-red-50 text-red-700 p-4 rounded-xl text-sm mb-2 font-medium">
+                        <i class="ri-error-warning-line mr-2"></i> {$error}
+                    </div>
+                </div>
+
+                <div class="shadow-sm sm:rounded-2xl bg-white border border-gray-100 overflow-hidden">
+                    
+                    <div class="bg-white py-6 px-4 sm:p-8">
+                        <div class="md:grid md:grid-cols-3 md:gap-8">
+                            <div class="md:col-span-1">
+                                <h3 class="text-lg font-bold leading-6 text-gray-900">Osobní údaje</h3>
+                                <p class="mt-2 text-sm text-gray-500">
+                                    Tyto informace budou použity při vašich rezervacích.
+                                </p>
+                            </div>
+                            
+                            <div class="mt-5 md:col-span-2 md:mt-0">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+                                    <div>
+                                        <label n:name="first_name" class="block text-sm font-semibold text-gray-700 mb-1">Křestní jméno</label>
+                                        <input n:name="first_name" class="block w-full rounded-xl border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm py-2.5 px-3 bg-gray-50 focus:bg-white transition-colors">
+                                    </div>
+
+                                    <div>
+                                        <label n:name="last_name" class="block text-sm font-semibold text-gray-700 mb-1">Příjmení</label>
+                                        <input n:name="last_name" class="block w-full rounded-xl border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm py-2.5 px-3 bg-gray-50 focus:bg-white transition-colors">
+                                    </div>
+
+                                    <div>
+                                        <label n:name="email" class="block text-sm font-semibold text-gray-700 mb-1">Emailová adresa</label>
+                                        <input n:name="email" class="block w-full rounded-xl border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm py-2.5 px-3 bg-gray-50 focus:bg-white transition-colors">
+                                    </div>
+
+                                    <div>
+                                        <label n:name="phone" class="block text-sm font-semibold text-gray-700 mb-1">Telefon</label>
+                                        <input n:name="phone" class="block w-full rounded-xl border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm py-2.5 px-3 bg-gray-50 focus:bg-white transition-colors">
+                                    </div>
+
+                                    <div>
+                                        <label n:name="city" class="block text-sm font-semibold text-gray-700 mb-1">Město</label>
+                                        <input n:name="city" class="block w-full rounded-xl border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm py-2.5 px-3 bg-gray-50 focus:bg-white transition-colors">
+                                    </div>
+
+                                    <div>
+                                        <label n:name="birth_date" class="block text-sm font-semibold text-gray-700 mb-1">Datum narození</label>
+                                        <input n:name="birth_date" class="block w-full rounded-xl border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm py-2.5 px-3 bg-gray-50 focus:bg-white transition-colors">
+                                    </div>
+
+                                    <div class="sm:col-span-2">
+                                        <label n:name="address" class="block text-sm font-semibold text-gray-700 mb-1">Adresa (Ulice a č.p.)</label>
+                                        <input n:name="address" class="block w-full rounded-xl border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm py-2.5 px-3 bg-gray-50 focus:bg-white transition-colors">
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 py-6 px-4 sm:p-8 border-t border-gray-100">
+                        <div class="md:grid md:grid-cols-3 md:gap-8">
+                            <div class="md:col-span-1">
+                                <h3 class="text-lg font-bold leading-6 text-gray-900">Změna hesla</h3>
+                                <p class="mt-2 text-sm text-gray-500">
+                                    Vyplňte pouze pokud chcete změnit své současné heslo.
+                                </p>
+                            </div>
+                            <div class="mt-5 md:col-span-2 md:mt-0">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label n:name="password" class="block text-sm font-semibold text-gray-700 mb-1">Nové heslo</label>
+                                        <input n:name="password" class="block w-full rounded-xl border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm py-2.5 px-3 bg-white" placeholder="••••••••">
+                                    </div>
+
+                                    <div>
+                                        <label n:name="passwordVerify" class="block text-sm font-semibold text-gray-700 mb-1">Potvrzení hesla</label>
+                                        <input n:name="passwordVerify" class="block w-full rounded-xl border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm py-2.5 px-3 bg-white" placeholder="••••••••">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white px-4 py-5 sm:px-8 border-t border-gray-100 flex justify-end gap-3">
+                        <a n:href="default" class="bg-white border border-gray-300 rounded-xl shadow-sm py-2.5 px-5 inline-flex justify-center text-sm font-bold text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+                            Zrušit
+                        </a>
+                        <button n:name="send" class="bg-blue-600 border border-transparent rounded-xl shadow-sm py-2.5 px-6 inline-flex justify-center text-sm font-bold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+                            Uložit změny
+                        </button>
+                    </div>
+
+                </div>
+            {/form}
+        </div>
+    </div>
+</div>
+{/block}

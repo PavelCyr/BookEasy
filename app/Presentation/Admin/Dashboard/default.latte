@@ -1,0 +1,147 @@
+{* Definice bloků pro layout *}
+{block title}Přehled platformy{/block}
+{block subtitle}Detailní statistiky a metriky celého systému.{/block}
+
+{block headScripts}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+{/block}
+
+{block actions}{/block}
+
+{block content}
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 mb-8">
+        <div class="relative overflow-hidden rounded-2xl bg-white p-6 shadow-soft border border-gray-100">
+            <dt>
+                <div class="absolute rounded-md bg-blue-500 p-3">
+                    <i class="ri-user-line text-white text-xl"></i>
+                </div>
+                <p class="ml-16 truncate text-sm font-medium text-gray-500">Celkem Uživatelů</p>
+            </dt>
+            <dd class="ml-16 flex items-baseline pb-1 sm:pb-2">
+                <p class="text-2xl font-semibold text-gray-900">{$totalUsers}</p>
+            </dd>
+        </div>
+
+        <div class="relative overflow-hidden rounded-2xl bg-white p-6 shadow-soft border border-gray-100">
+            <dt>
+                <div class="absolute rounded-md bg-purple-500 p-3">
+                    <i class="ri-building-line text-white text-xl"></i>
+                </div>
+                <p class="ml-16 truncate text-sm font-medium text-gray-500">Registrované Firmy</p>
+            </dt>
+            <dd class="ml-16 flex items-baseline pb-1 sm:pb-2">
+                <p class="text-2xl font-semibold text-gray-900">{$totalOrganizations}</p>
+            </dd>
+        </div>
+
+        <div class="relative overflow-hidden rounded-2xl bg-white p-6 shadow-soft border border-gray-100">
+            <dt>
+                <div class="absolute rounded-md bg-yellow-500 p-3">
+                    <i class="ri-calendar-check-line text-white text-xl"></i>
+                </div>
+                <p class="ml-16 truncate text-sm font-medium text-gray-500">Rezervace (Dnes)</p>
+            </dt>
+            <dd class="ml-16 flex items-baseline pb-1 sm:pb-2">
+                <p class="text-2xl font-semibold text-gray-900">{$todayReservations}</p>
+                <p class="ml-2 flex items-baseline text-sm font-semibold text-red-600">
+            </dd>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="lg:col-span-2 space-y-8">
+            
+            <div class="bg-white rounded-2xl shadow-soft border border-gray-100 p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-bold text-gray-900">Vývoj užitku</h3>
+                </div>
+                <div id="growthChart" class="w-full h-80"></div>
+            </div>
+        </div>
+
+        <div class="space-y-8">
+            
+            <div class="bg-white rounded-2xl shadow-soft border border-gray-100 p-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-4">Rychlé akce</h3>
+                <nav class="space-y-2">
+                    <a n:href="Users:edit" class="group flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors">
+                        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-gray-100 group-hover:bg-blue-100 group-hover:text-blue-600">
+                            <i class="ri-user-add-line"></i>
+                        </div>
+                        <span class="font-medium">Přidat uživatele</span>
+                    </a>
+                    <a n:href="Organizations:edit" class="group flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors">
+                        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-gray-100 group-hover:bg-blue-100 group-hover:text-blue-600">
+                            <i class="ri-store-2-line"></i>
+                        </div>
+                        <span class="font-medium">Přidat firmu</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+{block scripts}
+    <script>
+        const chartLabels = {$chartLabels|noescape};
+        const chartUsers = {$chartUsers|noescape};
+        const chartReservations = {$chartReservations|noescape};
+        const chartOrganizations = {$chartOrganizations|noescape};
+    </script>
+
+    <script n:syntax="off">
+        document.addEventListener('DOMContentLoaded', function () {
+            var chartDom = document.getElementById('growthChart');
+            if (chartDom) {
+                var myChart = echarts.init(chartDom);
+                var option = {
+                    color: ['#3b82f6', '#10b981', '#f59e0b'], // Přidal jsem třetí barvu pro organizace
+                    tooltip: { trigger: 'axis' },
+                    legend: {
+                        data: ['Uživatelé', 'Rezervace', 'Organizace'],
+                        top: 0
+                    },
+                    grid: { left: '3%', right: '4%', bottom: '3%', top: '10%', containLabel: true },
+                    xAxis: { 
+                        type: 'category', 
+                        boundaryGap: false, 
+                        data: chartLabels, // Vložení dynamických dnů (Po, Út...)
+                        axisLine: {show: false}, 
+                        axisTick: {show: false} 
+                    },
+                    yAxis: { 
+                        type: 'value', 
+                        splitLine: { lineStyle: { type: 'dashed', color: '#f3f4f6' } } 
+                    },
+                    series: [
+                        { 
+                            name: 'Uživatelé', 
+                            type: 'line', 
+                            smooth: true, 
+                            showSymbol: false, 
+                            areaStyle: { opacity: 0.1, color: '#3b82f6' }, 
+                            data: chartUsers // Data z databáze
+                        },
+                        { 
+                            name: 'Rezervace', 
+                            type: 'line', 
+                            smooth: true, 
+                            showSymbol: false, 
+                            data: chartReservations // Data z databáze
+                        },
+                        { 
+                            name: 'Organizace', 
+                            type: 'line', 
+                            smooth: true, 
+                            showSymbol: false, 
+                            data: chartOrganizations // Data z databáze
+                        }
+                    ]
+                };
+                myChart.setOption(option);
+                window.addEventListener('resize', function() { myChart.resize(); });
+            }
+        });
+    </script>
+{/block}

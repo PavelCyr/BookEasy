@@ -1,0 +1,17 @@
+# Application parameters and settings. See https://doc.nette.org/configuring
+
+parameters:
+	adminEmail: 'odesilaci@email.cz'
+
+
+application:
+	# Presenter mapping pattern
+	mapping: App\Presentation\*\**Presenter
+
+
+services:
+    - App\Model\ReservationMailer
+
+
+session:
+    expiration: 10 day

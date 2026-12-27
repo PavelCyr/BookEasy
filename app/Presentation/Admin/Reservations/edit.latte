@@ -1,0 +1,126 @@
+{* Definice bloků pro layout *}
+{block title}
+    {ifset $id}Úprava rezervace{else}Nová rezervace{/ifset}
+{/block}
+
+{block subtitle}
+    {ifset $id}
+        Ruční úprava detailů nebo termínu existující rezervace.
+    {else}
+        Vytvoření nové rezervace jménem zákazníka.
+    {/ifset}
+{/block}
+
+{block actions}
+    <a n:href="default" class="inline-flex items-center rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-gray-700 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 transition-colors">
+        <i class="ri-arrow-left-line mr-2"></i> Zpět na přehled
+    </a>
+{/block}
+
+{block content}
+    <div class="max-w-4xl mx-auto">
+        <div class="bg-white shadow-soft border border-gray-200 rounded-2xl overflow-hidden">
+            
+            <div class="bg-gray-50/50 px-8 py-6 border-b border-gray-100 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">
+                    <i class="ri-calendar-check-line text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-gray-900">Detail rezervace</h3>
+                    <p class="text-sm font-medium text-gray-500">Přiřazení organizace, zákazníka a termínu.</p>
+                </div>
+            </div>
+
+            {form reservationForm, class => "px-8 py-8 space-y-8"}
+                
+                <div n:if="$form->hasErrors()" class="rounded-xl bg-red-50 p-4 border border-red-100 mb-6">
+                    <ul class="list-disc pl-5 text-sm font-bold text-red-700 space-y-1">
+                        <li n:foreach="$form->errors as $error">{$error}</li>
+                    </ul>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6">
+                    
+                    <div class="sm:col-span-2 border-b border-gray-100 pb-4 mb-2">
+                        <h4 class="text-sm font-bold text-gray-900 uppercase tracking-wider mb-4">Vazby a status</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <label n:name="organization_id" class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Organizace</label>
+                                <div class="relative">
+                                    <select n:name="organization_id" class="appearance-none block w-full rounded-xl border-gray-300 py-3 pl-4 pr-10 text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600 sm:text-sm bg-white font-medium transition-shadow cursor-pointer"></select>
+                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-gray-500"><i class="ri-arrow-down-s-line"></i></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label n:name="user_id" class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Registrovaný účet</label>
+                                <div class="relative">
+                                    <select n:name="user_id" class="appearance-none block w-full rounded-xl border-gray-300 py-3 pl-4 pr-10 text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600 sm:text-sm bg-white font-medium transition-shadow cursor-pointer"></select>
+                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-gray-500"><i class="ri-arrow-down-s-line"></i></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label n:name="status" class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Stav</label>
+                                <div class="relative">
+                                    <select n:name="status" class="appearance-none block w-full rounded-xl border-gray-300 py-3 pl-4 pr-10 text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600 sm:text-sm bg-white font-bold transition-shadow cursor-pointer"></select>
+                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-gray-500"><i class="ri-arrow-down-s-line"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <h4 class="text-sm font-bold text-gray-900 uppercase tracking-wider mb-4">Údaje zákazníka</h4>
+                    </div>
+
+                    <div>
+                        <label n:name="customer_name" class="block text-sm font-bold text-gray-700 mb-1">Jméno a příjmení</label>
+                        <input n:name="customer_name" class="block w-full rounded-xl border-gray-300 py-2.5 px-3 text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600 sm:text-sm transition-colors bg-gray-50 focus:bg-white">
+                    </div>
+
+                    <div>
+                        <label n:name="customer_email" class="block text-sm font-bold text-gray-700 mb-1">E-mail</label>
+                        <input n:name="customer_email" class="block w-full rounded-xl border-gray-300 py-2.5 px-3 text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600 sm:text-sm transition-colors bg-gray-50 focus:bg-white">
+                    </div>
+
+                    <div>
+                        <label n:name="customer_phone" class="block text-sm font-bold text-gray-700 mb-1">Telefon</label>
+                        <input n:name="customer_phone" class="block w-full rounded-xl border-gray-300 py-2.5 px-3 text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600 sm:text-sm transition-colors bg-gray-50 focus:bg-white">
+                    </div>
+
+                    <div>
+                        <label n:name="people_count" class="block text-sm font-bold text-gray-700 mb-1">Počet osob</label>
+                        <input n:name="people_count" class="block w-full rounded-xl border-gray-300 py-2.5 px-3 text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600 sm:text-sm transition-colors bg-gray-50 focus:bg-white" min="1">
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label n:name="note" class="block text-sm font-bold text-gray-700 mb-1">Poznámka / Speciální požadavky</label>
+                        <textarea n:name="note" rows="3" class="block w-full rounded-xl border-gray-300 py-2.5 px-3 text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600 sm:text-sm transition-colors bg-gray-50 focus:bg-white resize-y"></textarea>
+                    </div>
+
+                    <div class="sm:col-span-2 border-t border-gray-100 pb-4 mt-2"></div>
+
+                    <div>
+                        <label n:name="start_time" class="block text-sm font-bold text-gray-700 mb-1">Začátek rezervace</label>
+                        <input n:name="start_time" class="block w-full rounded-xl border-gray-300 py-2.5 px-3 text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600 sm:text-sm transition-colors bg-gray-50 focus:bg-white">
+                    </div>
+
+                    <div>
+                        <label n:name="end_time" class="block text-sm font-bold text-gray-700 mb-1">Konec rezervace</label>
+                        <input n:name="end_time" class="block w-full rounded-xl border-gray-300 py-2.5 px-3 text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600 sm:text-sm transition-colors bg-gray-50 focus:bg-white">
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-gray-100 flex items-center justify-end gap-3">
+                    <a n:href="default" class="text-sm font-bold text-gray-700 hover:text-gray-900 transition-colors px-4 py-2.5 rounded-xl hover:bg-gray-50">Zrušit</a>
+                    <button n:name="save" class="rounded-xl bg-blue-600 px-8 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 transition-all transform active:scale-95">
+                        <i class="ri-save-3-line mr-1.5"></i> {ifset $id}Uložit změny{else}Vytvořit rezervaci{/ifset}
+                    </button>
+                </div>
+
+            {/form}
+        </div>
+    </div>
+{/block}
+{block headScripts}{/block}

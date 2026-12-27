@@ -1,0 +1,8 @@
+vendor
+config/local.neon
+temp/*
+log/*
+www/uploads/*
+www/files/*
+node_modules
+TestPages

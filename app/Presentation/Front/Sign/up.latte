@@ -1,0 +1,228 @@
+{block headScripts}
+{/block}
+
+{block content}
+<div class="min-h-[calc(100vh-80px)] flex bg-white">
+    
+    <div class="flex-1 flex flex-col justify-center py-8 px-4 sm:px-6 lg:flex-none lg:px-20 xl:px-24 bg-white z-10">
+        <div class="mx-auto w-full max-w-lg lg:w-[32rem]">
+            
+            <div class="mb-8">
+                <h2 class="mt-6 text-3xl font-bold tracking-tight text-gray-900">
+                    Začněte s BookEasy
+                </h2>
+                <p class="mt-2 text-sm text-gray-600">
+                    Již máte účet? 
+                    <a n:href="Sign:in" class="font-medium text-blue-600 hover:text-blue-500 transition-colors">
+                        Přihlaste se zde
+                    </a>
+                </p>
+            </div>
+
+            <div class="mt-8">
+                {form signUpForm, class => "space-y-5"}
+                    
+                    <div n:if="$form->hasErrors()">
+                        <div n:foreach="$form->errors as $error" class="bg-red-50 text-red-700 p-3 rounded-xl text-sm mb-4">
+                            <i class="ri-error-warning-line mr-1"></i> {$error}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="first_name" class="block text-sm font-medium text-gray-700">Křestní jméno</label>
+                            <div class="mt-1 relative rounded-md shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="ri-user-line text-gray-400 text-lg"></i>
+                                </div>
+                                {$form['first_name']->getControl()->addAttributes([
+                                    'class' => 'block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-xl leading-5 bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all',
+                                    'placeholder' => 'Vaše jméno'
+                                ])}
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="last_name" class="block text-sm font-medium text-gray-700">Příjmení</label>
+                            <div class="mt-1 relative rounded-md shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="ri-user-smile-line text-gray-400 text-lg"></i>
+                                </div>
+                                {$form['last_name']->getControl()->addAttributes([
+                                    'class' => 'block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-xl leading-5 bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all',
+                                    'placeholder' => 'Vaše příjmení'
+                                ])}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700">Emailová adresa</label>
+                            <div class="mt-1 relative rounded-md shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="ri-mail-line text-gray-400 text-lg"></i>
+                                </div>
+                                {$form['email']->getControl()->addAttributes([
+                                    'class' => 'block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-xl leading-5 bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all',
+                                    'placeholder' => 'vas@email.cz'
+                                ])}
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700">Telefon</label>
+                            <div class="mt-1 relative rounded-md shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="ri-phone-line text-gray-400 text-lg"></i>
+                                </div>
+                                {$form['phone']->getControl()->addAttributes([
+                                    'class' => 'block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-xl leading-5 bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all',
+                                    'placeholder' => '+420 123 456 789'
+                                ])}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="city" class="block text-sm font-medium text-gray-700">Město</label>
+                            <div class="mt-1 relative rounded-md shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="ri-building-line text-gray-400 text-lg"></i>
+                                </div>
+                                {$form['city']->getControl()->addAttributes([
+                                    'class' => 'block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-xl leading-5 bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all',
+                                    'placeholder' => 'Praha'
+                                ])}
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="birth_date" class="block text-sm font-medium text-gray-700">Datum narození</label>
+                            <div class="mt-1 relative rounded-md shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="ri-calendar-line text-gray-400 text-lg"></i>
+                                </div>
+                                {$form['birth_date']->getControl()->addAttributes([
+                                    'class' => 'block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-xl leading-5 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all'
+                                ])}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="address" class="block text-sm font-medium text-gray-700">Adresa (Ulice a č.p.)</label>
+                        <div class="mt-1 relative rounded-md shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="ri-map-pin-line text-gray-400 text-lg"></i>
+                            </div>
+                            {$form['address']->getControl()->addAttributes([
+                                'class' => 'block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-xl leading-5 bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all',
+                                'placeholder' => 'Jindřišská 16'
+                            ])}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="password" class="block text-sm font-medium text-gray-700">Heslo</label>
+                            <div class="mt-1 relative rounded-md shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="ri-lock-2-line text-gray-400 text-lg"></i>
+                                </div>
+                                {$form['password']->getControl()->addAttributes([
+                                    'id' => 'regPassword',
+                                    'class' => 'block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-xl leading-5 bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all',
+                                    'placeholder' => 'Min. 8 znaků'
+                                ])}
+                                <button type="button" onclick="togglePassword('regPassword', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer text-gray-400 hover:text-gray-600 transition-colors">
+                                    <i class="ri-eye-line text-lg"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="passwordVerify" class="block text-sm font-medium text-gray-700">Potvrzení hesla</label>
+                            <div class="mt-1 relative rounded-md shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="ri-checkbox-circle-line text-gray-400 text-lg"></i>
+                                </div>
+                                {$form['confirmPassword']->getControl()->addAttributes([
+                                    'id' => 'regPasswordVerify',
+                                    'class' => 'block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-xl leading-5 bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all',
+                                    'placeholder' => 'Zadejte znovu'
+                                ])}
+                                <button type="button" onclick="togglePassword('regPasswordVerify', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer text-gray-400 hover:text-gray-600 transition-colors">
+                                    <i class="ri-eye-line text-lg"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start pt-2">
+                        <div class="flex h-5 items-center">
+                            {$form['terms']->getControl()->addAttributes([
+                                'class' => 'h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 cursor-pointer'
+                            ])}
+                        </div>
+                        <div class="ml-3 text-sm">
+                            <label for="frm-signUpForm-terms" class="font-medium text-gray-700 cursor-pointer">Souhlasím s podmínkami</label>
+                            <p class="text-gray-500">Přečetl jsem si <a n:href="Legal:termsOfService" class="text-blue-600 hover:underline">Podmínky použití</a> a <a n:href="Legal:gdpr" class="text-blue-600 hover:underline">Ochranu soukromí</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 pb-6">
+                        <button n:name="send" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-xl shadow-lg shadow-blue-500/30 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all transform hover:-translate-y-0.5">
+                            Vytvořit účet
+                        </button>
+                    </div>
+
+                {/form}
+            </div>
+        </div>
+    </div>
+
+    <div class="hidden lg:block relative w-0 flex-1 bg-gray-900">
+        <div class="absolute inset-0 h-full w-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1599447421405-0c1a11408e10?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');"></div>
+        
+        <div class="absolute inset-0 bg-purple-900/30 mix-blend-multiply"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/20 to-transparent opacity-90"></div>
+
+        <div class="absolute bottom-0 left-0 right-0 p-12 text-white">
+            <div class="max-w-md">
+                <div class="mb-6 text-green-400">
+                    <i class="ri-double-quotes-l text-4xl"></i>
+                </div>
+                <blockquote class="text-2xl font-semibold leading-relaxed mb-6">
+                    "Organizace našich lekcí jógy nebyla nikdy jednodušší. Klienti si BookEasy zamilovali okamžitě."
+                </blockquote>
+                <div class="flex items-center gap-4">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-1.2.1&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="Avatar" class="h-12 w-12 rounded-full border-2 border-white/20">
+                    <div>
+                        <div class="font-bold">Petra Svobodová</div>
+                        <div class="text-green-200 text-sm">Zakladatelka, Zen Studio</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function togglePassword(inputId, button) {
+        const input = document.getElementById(inputId);
+        const icon = button.querySelector("i");
+        if (input.type === "password") {
+            input.type = "text";
+            icon.className = "ri-eye-off-line text-lg";
+            icon.classList.add("text-blue-600");
+        } else {
+            input.type = "password";
+            icon.className = "ri-eye-line text-lg";
+            icon.classList.remove("text-blue-600");
+        }
+    }
+</script>
+{/block}

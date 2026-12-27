@@ -1,0 +1,155 @@
+{block headScripts}{/block}
+{block content}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    
+    <nav class="flex mb-8" aria-label="Breadcrumb">
+        <ol class="flex items-center space-x-4">
+            <li>
+                <a n:href=":Front:Home:default" class="text-gray-400 hover:text-gray-500 transition-colors">
+                    <i class="ri-home-line text-lg"></i>
+                </a>
+            </li>
+            <li>
+                <div class="flex items-center">
+                    <i class="ri-arrow-right-s-line text-gray-400 flex-shrink-0 text-lg"></i>
+                    <span class="ml-4 text-sm font-bold text-gray-900" aria-current="page">Dashboard Manažera</span>
+                </div>
+            </li>
+        </ol>
+    </nav>
+
+    <div class="lg:grid lg:grid-cols-12 lg:gap-x-8">
+        <aside class="py-6 px-2 sm:px-6 lg:col-span-3 lg:py-0 lg:px-0">
+            <nav class="space-y-1">
+                <a n:href="default" class="bg-indigo-50 text-indigo-700 hover:text-indigo-700 group rounded-xl px-3 py-2 flex items-center text-sm font-bold transition-colors" aria-current="page">
+                    <i class="ri-dashboard-line text-indigo-500 group-hover:text-indigo-500 flex-shrink-0 -ml-1 mr-3 text-lg"></i>
+                    <span class="truncate">Přehled organizací</span>
+                </a>
+                
+                <a n:href="Organization:edit" class="text-gray-600 hover:bg-gray-50 hover:text-gray-900 group rounded-xl px-3 py-2 flex items-center text-sm font-medium transition-colors">
+                    <i class="ri-add-circle-line text-gray-400 group-hover:text-gray-500 flex-shrink-0 -ml-1 mr-3 text-lg"></i>
+                    <span class="truncate">Vytvořit novou</span>
+                </a>
+            </nav>
+        </aside>
+
+        <div class="space-y-6 sm:px-6 lg:col-span-9 lg:px-0">
+            
+            <div class="bg-white shadow-sm rounded-2xl border border-gray-100 overflow-hidden">
+                
+                <div class="px-4 py-5 sm:px-8 border-b border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-xl font-bold leading-6 text-gray-900">Vaše organizace</h3>
+                        <p class="mt-1 text-sm text-gray-500">
+                            Spravujte své podniky, otevírací dobu a rezervace zákazníků.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="p-4 sm:p-8">
+                    {if !empty($organizations)}
+                        
+                        <div class="grid grid-cols-1 gap-4 md:hidden">
+                            {foreach $organizations as $org}
+                                {var $contactEmail = $org->email ?: $org->manager->email}
+                                {var $contactPhone = $org->phone ?: $org->manager->phone}
+
+                                <div class="bg-white overflow-hidden rounded-xl border border-gray-200 hover:shadow-md transition-shadow">
+                                    <div class="p-5">
+                                        <h3 class="text-lg font-bold text-gray-900 truncate mb-4">{$org->name}</h3>
+                                        
+                                        <div class="space-y-2 text-sm text-gray-600">
+                                            <div class="flex items-center">
+                                                <i class="ri-mail-line mr-2 text-gray-400"></i>
+                                                <a href="mailto:{$contactEmail}" class="hover:text-indigo-600 truncate">{$contactEmail}</a>
+                                            </div>
+                                            <div class="flex items-center">
+                                                <i class="ri-phone-line mr-2 text-gray-400"></i>
+                                                {$contactPhone}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="bg-gray-50 px-5 py-3 flex items-center justify-between border-t border-gray-100">
+                                        <a n:href=":Front:Reservation:create slug => $org->slug" title="Náhled veřejné stránky" target="_blank" class="text-gray-400 hover:text-indigo-600 transition-colors">
+                                            <i class="ri-external-link-line text-lg"></i>
+                                        </a>
+                                        <div class="flex gap-4">
+                                            <a n:href="Organization:edit $org->id" class="text-sm font-medium text-gray-600 hover:text-indigo-600">Upravit</a>
+                                            <a n:href="Reservation:default $org->id" class="text-sm font-bold text-indigo-600 hover:text-indigo-800">Rezervace</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            {/foreach}
+                        </div>
+
+                        <div class="hidden md:block">
+                            <div class="border border-gray-200 rounded-xl overflow-hidden">
+                                <table class="min-w-full divide-y divide-gray-200">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th scope="col" class="py-3.5 pl-6 pr-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Název</th>
+                                            <th scope="col" class="px-3 py-3.5 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">E-mail</th>
+                                            <th scope="col" class="px-3 py-3.5 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Telefon</th>
+                                            <th scope="col" class="relative py-3.5 pl-3 pr-6 text-right text-xs font-bold text-gray-500 uppercase tracking-wider">Akce</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-200 bg-white">
+                                        {foreach $organizations as $org}
+                                            {var $contactEmail = $org->email ?: $org->manager->email}
+                                            {var $contactPhone = $org->phone ?: $org->manager->phone}
+                                            
+                                            <tr class="hover:bg-gray-50 transition-colors group">
+                                                <td class="whitespace-nowrap py-4 pl-6 pr-3 text-sm font-bold text-gray-900">
+                                                    {$org->name}
+                                                </td>
+                                                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-600">
+                                                    {$contactEmail}
+                                                </td>
+                                                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-600">
+                                                    {$contactPhone}
+                                                </td>
+                                                <td class="whitespace-nowrap py-4 pl-3 pr-6 text-right text-sm font-medium">
+                                                    <div class="flex items-center justify-end gap-4 opacity-80 group-hover:opacity-100 transition-opacity">
+                                                        
+                                                        <a n:href=":Front:Reservation:create slug => $org->slug" target="_blank" title="Náhled veřejné stránky" class="text-gray-400 hover:text-indigo-600 transition-colors">
+                                                            <i class="ri-external-link-line text-xl"></i>
+                                                        </a>
+                                                        
+                                                        <a n:href="Organization:edit $org->id" class="text-gray-600 hover:text-indigo-600 transition-colors flex items-center">
+                                                            <i class="ri-edit-line mr-1"></i> Upravit
+                                                        </a>
+                                                        
+                                                        <a n:href="Reservation:default $org->id" class="inline-flex items-center px-3 py-1.5 border border-indigo-200 rounded-lg text-indigo-700 bg-indigo-50 hover:bg-indigo-100 hover:border-indigo-300 transition-colors">
+                                                            <i class="ri-calendar-check-line mr-1.5"></i> Rezervace
+                                                        </a>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        {/foreach}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    {else}
+                        <div class="text-center py-16 px-6 rounded-2xl border-2 border-dashed border-gray-300 bg-gray-50">
+                            <div class="mx-auto h-16 w-16 bg-white rounded-full flex items-center justify-center shadow-sm border border-gray-100 mb-4">
+                                <i class="ri-store-2-line text-2xl text-indigo-500"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-gray-900 mb-1">Zatím nemáte žádnou organizaci</h3>
+                            <p class="text-sm text-gray-500 mb-6 max-w-sm mx-auto">
+                                Začněte tím, že vytvoříte profil vašeho podniku. Můžete jich spravovat hned několik.
+                            </p>
+                            <a n:href="Organization:edit" class="inline-flex items-center rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-indigo-700 transition-colors">
+                                <i class="ri-add-line mr-2 -ml-1"></i> Vytvořit první organizaci
+                            </a>
+                        </div>
+                    {/if}
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{/block}

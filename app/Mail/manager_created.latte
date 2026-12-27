@@ -1,0 +1,7 @@
+<p>Dobrý den,</p>
+<p>do Vaší organizace <strong>{$organization->name}</strong> přibyla nová rezervace.</p>
+<ul>
+    <li><strong>Zákazník:</strong> {$reservation->customer_name} ({$reservation->customer_email}, {$reservation->customer_phone})</li>
+    <li><strong>Termín:</strong> {$reservation->start_time|date:'d.m.Y H:i'} - {$reservation->end_time|date:'H:i'}</li>
+</ul>
+<p><a href="{$manageLink}">Klikněte zde pro přechod do správy rezervací</a></p>

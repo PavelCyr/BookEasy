@@ -1,0 +1,124 @@
+{block headScripts}
+{/block}
+
+{block content}
+<div class="min-h-[calc(100vh-80px)] flex bg-white">
+    
+    <div class="flex-1 flex flex-col justify-center py-4 px-4 sm:px-6 lg:flex-none lg:px-20 xl:px-24 bg-white z-10">
+        <div class="mx-auto w-full max-w-sm lg:w-96">
+            
+            <div class="mb-10">
+                <h2 class="mt-6 text-3xl font-bold tracking-tight text-gray-900">
+                    Vítejte zpět
+                </h2>
+                <p class="mt-2 text-sm text-gray-600">
+                    Nemáte ještě účet? 
+                    <a n:href="Sign:up" class="font-medium text-blue-600 hover:text-blue-500 transition-colors">
+                        Zaregistrujte se zdarma
+                    </a>
+                </p>
+            </div>
+
+            <div class="mt-8">
+                <div class="mt-6">
+                    {form signInForm, class => "space-y-6"}
+                        
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700">Emailová adresa</label>
+                            <div class="mt-1 relative rounded-md shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="ri-mail-line text-gray-400 text-lg"></i>
+                                </div>
+                                {$form['email']->getControl()->addAttributes([
+                                    'class' => 'block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-xl leading-5 bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all',
+                                    'placeholder' => 'vas@email.cz'
+                                ])}
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <label for="password" class="block text-sm font-medium text-gray-700">Heslo</label>
+                            </div>
+                            <div class="mt-1 relative rounded-md shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="ri-lock-2-line text-gray-400 text-lg"></i>
+                                </div>
+                                {$form['password']->getControl()->addAttributes([
+                                    'id' => 'loginPassword',
+                                    'class' => 'block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-xl leading-5 bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all',
+                                    'placeholder' => '••••••••'
+                                ])}
+                                <button type="button" onclick="togglePassword('loginPassword', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer text-gray-400 hover:text-gray-600 transition-colors">
+                                    <i class="ri-eye-line text-lg"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                {$form['remember']->getControlPart()->addAttributes([
+                                    'class' => 'h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded cursor-pointer'
+                                ])}
+                                <label for="frm-signInForm-remember" class="ml-2 block text-sm text-gray-900 cursor-pointer select-none">
+                                    Pamatovat si mě
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <button n:name="send" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-xl shadow-lg shadow-blue-500/30 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all transform hover:-translate-y-0.5">
+                                Přihlásit se
+                            </button>
+                        </div>
+
+                    {/form}
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hidden lg:block relative w-0 flex-1 bg-gray-900">
+        <div class="absolute inset-0 h-full w-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');"></div>
+        
+        <div class="absolute inset-0 bg-blue-900/40 mix-blend-multiply"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40 to-transparent opacity-90"></div>
+
+        <div class="absolute bottom-0 left-0 right-0 p-12 text-white">
+            <div class="max-w-md">
+                <div class="mb-6 text-blue-400">
+                    <i class="ri-double-quotes-l text-4xl"></i>
+                </div>
+                <blockquote class="text-2xl font-semibold leading-relaxed mb-6">
+                    "BookEasy nám ušetřilo desítky hodin měsíčně. Je to ten nejjednodušší systém, jaký jsme kdy používali."
+                </blockquote>
+                <div class="flex items-center gap-4">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="Avatar" class="h-12 w-12 rounded-full border-2 border-white/20">
+                    <div>
+                        <div class="font-bold">Tomáš Novotný</div>
+                        <div class="text-blue-200 text-sm">Majitel, Barbershop Praha</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function togglePassword(inputId, button) {
+        const input = document.getElementById(inputId);
+        const icon = button.querySelector("i");
+        if (input.type === "password") {
+            input.type = "text";
+            icon.className = "ri-eye-off-line text-lg";
+            icon.classList.add("text-blue-600");
+        } else {
+            input.type = "password";
+            icon.className = "ri-eye-line text-lg";
+            icon.classList.remove("text-blue-600");
+        }
+    }
+</script>
+{/block}

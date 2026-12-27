@@ -1,0 +1,217 @@
+{block headScripts}
+    <script src="https://unpkg.com/naja@2/dist/Naja.min.js"></script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Styly pro vybraný checkbox */
+        input[type="checkbox"]:checked + div {
+            background-color: var(--theme-color);
+            color: white;
+            border-color: var(--theme-color);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transform: scale(1.05);
+        }
+    </style>
+{/block}
+
+{block content}
+<div class="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8" style="--theme-color: {$themeColor|noescape}">
+    
+    <div class="max-w-5xl mx-auto">
+        <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden mb-8">
+            <div class="h-32 relative" style="background-color: {$themeColor|noescape}">
+                <div class="absolute -bottom-10 left-8">
+                    <div class="w-20 h-20 bg-white rounded-2xl shadow-lg flex items-center justify-center text-gray-400 border-4 border-white">
+                        <i class="ri-store-2-line text-4xl" style="color: {$themeColor|noescape}"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-14 pb-8 px-8">
+                <h1 class="text-3xl font-bold text-gray-900">{$organization->name}</h1>
+                <p n:if="$organization->description" class="text-gray-500 mt-2 max-w-3xl leading-relaxed">{$organization->description}</p>
+                
+                <div class="mt-5 flex flex-wrap gap-5 text-sm font-medium text-gray-600">
+                    <div n:if="$organization->email" class="flex items-center bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-100">
+                        <i class="ri-mail-line mr-2 text-gray-400"></i> {$organization->email}
+                    </div>
+                    <div n:if="$organization->phone" class="flex items-center bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-100">
+                        <i class="ri-phone-line mr-2 text-gray-400"></i> {$organization->phone}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 sm:p-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-8">Nová rezervace</h2>
+                    
+                    {form reservationForm class => "space-y-8"}
+                        <div n:foreach="$flashes as $flash" class="rounded-xl p-4 mb-4 text-sm font-bold {$flash->type === 'error' ? 'bg-red-50 text-red-700' : 'bg-green-50 text-green-700'}">
+                            <i class="{$flash->type === 'error' ? 'ri-error-warning-line' : 'ri-checkbox-circle-line'} mr-2"></i> {$flash->message}
+                        </div>
+                        
+                        <div n:if="$form->hasErrors()" class="bg-red-50 p-4 rounded-xl mb-4">
+                            <ul class="list-disc list-inside text-sm font-medium text-red-700">
+                                <li n:foreach="$form->errors as $error">{$error}</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <label class="block text-base font-bold text-gray-900 mb-4">
+                                <span class="bg-gray-100 text-gray-600 rounded-full w-6 h-6 inline-flex items-center justify-center text-xs mr-2">1</span> 
+                                Vyberte datum
+                            </label>
+                            
+                            {snippet dateCards}
+                            <div class="flex space-x-3 overflow-x-auto pb-4 pt-1 no-scrollbar">
+                                {foreach $dateList as $d}
+                                    {var $isActive = $selectedDate === $d['full']}
+                                    <a n:href="selectDate! date => $d['full']" class="ajax flex-shrink-0 w-20 h-24 rounded-2xl border-2 transition-all duration-200 flex flex-col items-center justify-center group hover:border-gray-300 {if $isActive}bg-blue-50/50 shadow-sm{else}bg-transparent{/if}" {if $isActive}style="border-color: {$themeColor|noescape}"{/if}>
+                                        <span class="text-xs font-bold uppercase tracking-wider {if $isActive}text-gray-900{else}text-gray-400 group-hover:text-gray-600{/if}" {if $isActive}style="color: {$themeColor|noescape}"{/if}>
+                                            {if $d['dayName'] == 'Mon'}Po{elseif $d['dayName'] == 'Tue'}Út{elseif $d['dayName'] == 'Wed'}St{elseif $d['dayName'] == 'Thu'}Čt{elseif $d['dayName'] == 'Fri'}Pá{elseif $d['dayName'] == 'Sat'}So{else}Ne{/if}
+                                        </span>
+                                        <span class="text-2xl font-black mt-1 text-gray-900" {if $isActive}style="color: {$themeColor|noescape}"{/if}>{$d['dayNum']}</span>
+                                        <span n:if="$d['isToday']" class="text-[10px] font-bold uppercase tracking-widest mt-1" style="color: {$themeColor|noescape}">Dnes</span>
+                                    </a>
+                                {/foreach}
+                            </div>
+                            {/snippet}
+                        </div>
+
+                        <div class="pt-4 border-t border-gray-100">
+                            <label class="block text-base font-bold text-gray-900 mb-4">
+                                <span class="bg-gray-100 text-gray-600 rounded-full w-6 h-6 inline-flex items-center justify-center text-xs mr-2">2</span> 
+                                Vyberte čas <span class="font-medium text-gray-400 text-xs ml-1 bg-gray-50 px-2 py-1 rounded-md">Max 3 bloky</span>
+                            </label>
+                            
+                            {snippet timeSlots}
+                                <input type="hidden" name="date" value="{$selectedDate}">
+                                <input type="hidden" name="selected_slots" id="slotsInput" value="">
+
+                                {if !$selectedDate}
+                                    <div class="text-center py-8 bg-gray-50 border border-dashed border-gray-200 rounded-2xl text-gray-400 text-sm font-medium">
+                                        <i class="ri-calendar-line text-2xl block mb-2 text-gray-300"></i>
+                                        Prosím, vyberte nejprve datum z kalendáře výše.
+                                    </div>
+                                {elseif empty($slotsData)}
+                                    <div class="text-center py-8 bg-gray-50 border border-dashed border-gray-200 rounded-2xl text-gray-400 text-sm font-medium">
+                                        <i class="ri-calendar-close-line text-2xl block mb-2 text-gray-300"></i>
+                                        Pro tento den nejsou k dispozici žádné volné termíny.
+                                    </div>
+                                {else}
+                                    <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
+                                        {foreach $slotsData as $slot}
+                                            {if $slot['isTaken']}
+                                                <div class="slot-box border-2 border-red-100 bg-red-50/50 text-red-400 rounded-xl py-2.5 text-center font-bold opacity-60 cursor-not-allowed">
+                                                    {$slot['time']}
+                                                    <span class="block text-[9px] uppercase font-bold mt-0.5 tracking-wider">Obsazeno</span>
+                                                </div>
+                                            {else}
+                                                <label class="slot-box cursor-pointer relative">
+                                                    <input type="checkbox" name="slot_checkbox" value="{$slot['time']}" class="peer sr-only">
+                                                    <div class="border-2 border-gray-200 rounded-xl py-2.5 text-center transition-all duration-200 hover:border-gray-300 hover:shadow-sm text-sm font-bold text-gray-700 bg-white">
+                                                        {$slot['time']}
+                                                    </div>
+                                                </label>
+                                            {/if}
+                                        {/foreach}
+                                    </div>
+                                {/if}
+                            {/snippet}
+                        </div>
+
+                        <div class="pt-6 border-t border-gray-100">
+                             <label class="block text-base font-bold text-gray-900 mb-5">
+                                <span class="bg-gray-100 text-gray-600 rounded-full w-6 h-6 inline-flex items-center justify-center text-xs mr-2">3</span> 
+                                Kontaktní údaje
+                            </label>
+                             
+                             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div>
+                                    {label customer_name class => "block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"/}
+                                    {input customer_name class => "block w-full rounded-xl border-gray-300 shadow-sm focus:ring-2 sm:text-sm py-3 px-4 bg-gray-50 focus:bg-white transition-colors focus:border-transparent"}
+                                </div>
+                                
+                                <div>
+                                    {label customer_email class => "block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"/}
+                                    {input customer_email class => "block w-full rounded-xl border-gray-300 shadow-sm focus:ring-2 sm:text-sm py-3 px-4 bg-gray-50 focus:bg-white transition-colors focus:border-transparent"}
+                                </div>
+                                
+                                <div>
+                                    {label customer_phone class => "block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"/}
+                                    {input customer_phone class => "block w-full rounded-xl border-gray-300 shadow-sm focus:ring-2 sm:text-sm py-3 px-4 bg-gray-50 focus:bg-white transition-colors focus:border-transparent"}
+                                </div>
+                                
+                                <div>
+                                    {label people_count class => "block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"/}
+                                    {input people_count class => "block w-full rounded-xl border-gray-300 shadow-sm focus:ring-2 sm:text-sm py-3 px-4 bg-gray-50 focus:bg-white transition-colors focus:border-transparent", min => 1}
+                                </div>
+                                
+                                <div class="md:col-span-2">
+                                    {label note class => "block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"/}
+                                    {input note class => "block w-full rounded-xl border-gray-300 shadow-sm focus:ring-2 sm:text-sm py-3 px-4 bg-gray-50 focus:bg-white transition-colors focus:border-transparent", rows => 2, placeholder => "Speciální požadavky nebo přání..."}
+                                </div>
+                             </div>
+                        </div>
+
+                        <div class="pt-4">
+                            <button n:name="submit" class="w-full flex justify-center py-4 px-6 rounded-2xl shadow-lg shadow-gray-200 text-white font-bold text-lg transform transition-all duration-200 hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-offset-2" style="background-color: {$themeColor|noescape}; --tw-ring-color: {$themeColor|noescape}">
+                                <i class="ri-check-line mr-2 text-xl"></i> Potvrdit a odeslat rezervaci
+                            </button>
+                        </div>
+                    {/form}
+                </div>
+            </div>
+
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 sm:p-8 sticky top-24">
+                    <h3 class="text-lg font-bold text-gray-900 mb-6 flex items-center">
+                        <i class="ri-time-line mr-2 text-gray-400"></i> Otevírací doba
+                    </h3>
+                    <div class="space-y-4 text-sm">
+                        {foreach ['monday'=>'Pondělí','tuesday'=>'Úterý','wednesday'=>'Středa','thursday'=>'Čtvrtek','friday'=>'Pátek','saturday'=>'Sobota','sunday'=>'Neděle'] as $key => $name}
+                            <div class="flex justify-between items-center py-2.5 border-b border-gray-50 last:border-0">
+                                <span class="text-gray-500 font-medium">{$name}</span>
+                                {if $sidebarHours[$key]['isOpen']}
+                                    <span class="text-gray-900 font-bold bg-gray-50 px-3 py-1 rounded-lg border border-gray-100">
+                                        {$sidebarHours[$key]['start']} - {$sidebarHours[$key]['end']}
+                                    </span>
+                                {else}
+                                    <span class="text-red-400 font-bold uppercase tracking-wider text-[10px] bg-red-50 px-2 py-1 rounded-lg">Zavřeno</span>
+                                {/if}
+                            </div>
+                        {/foreach}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        naja.initialize();
+    });
+
+    document.addEventListener('change', (e) => {
+        if (e.target.matches('input[name="slot_checkbox"]')) {
+            const checkedBoxes = Array.from(document.querySelectorAll('input[name="slot_checkbox"]:checked'));
+            
+            if (checkedBoxes.length > 3) {
+                alert("Můžete vybrat maximálně 3 termíny.");
+                e.target.checked = false;
+                return;
+            }
+            
+            const values = checkedBoxes.map(cb => cb.value).join(',');
+            const slotsInput = document.getElementById('slotsInput');
+            if (slotsInput) {
+                slotsInput.value = values;
+            }
+        }
+    });
+</script>
+{/block}

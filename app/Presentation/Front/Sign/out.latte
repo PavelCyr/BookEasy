@@ -1,0 +1,11 @@
+{* The sign-out page *}
+{block headScripts}{/block}
+{block content}
+<h1 n:block=title>You have been signed out</h1>
+
+<p><a n:href="in">Sign in to another account</a></p>
+{* autoredicert to homepage *}
+<script>
+        window.location.href = '../home/default';
+</script>
+{/block}

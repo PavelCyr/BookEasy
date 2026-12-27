@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zásady ochrany osobních údajů - BookEasy</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { primary: "#3b82f6", secondary: "#10b981" },
+            borderRadius: {
+              none: "0px",
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              "2xl": "24px",
+              "3xl": "32px",
+              full: "9999px",
+              button: "8px",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+    />
+    <style>
+      :where([class^="ri-"])::before {
+      content: "\f3c2";
+      }
+      .prose h2 {
+      font-size: 1.875rem;
+      font-weight: 700;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      color: #1f2937;
+      }
+      .prose h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+      color: #374151;
+      }
+      .prose p {
+      margin-bottom: 1rem;
+      line-height: 1.7;
+      color: #4b5563;
+      }
+      .prose ul {
+      margin-bottom: 1rem;
+      padding-left: 1.5rem;
+      }
+      .prose li {
+      margin-bottom: 0.5rem;
+      color: #4b5563;
+      }
+      .prose strong {
+      font-weight: 600;
+      color: #1f2937;
+      }
+    </style>
+  </head>
+  <body class="bg-white">
+    <header
+      class="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50"
+    >
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <div class="flex items-center space-x-4">
+            <a
+              href="javascript:void(0);"
+              onclick="history.back()"
+              class="flex items-center space-x-2 text-gray-700 hover:text-primary transition-colors"
+            >
+              <div class="w-8 h-8 flex items-center justify-center">
+                <i class="ri-arrow-left-line ri-lg"></i>
+              </div>
+              <span class="text-sm font-medium">Zpět</span>
+            </a>
+          </div>
+          <div
+              class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-medium"
+            >
+              🎓 Studentský projekt
+            </div>
+          <div class="font-['Pacifico'] text-xl text-primary">BookEasy</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="min-h-screen">
+      <section class="py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 class="text-4xl font-bold text-gray-900 mb-4">Zásady ochrany osobních údajů</h1>
+          <p class="text-xl text-gray-600 mb-6">
+            Jak shromažďujeme, používáme a chráníme vaše osobní údaje
+          </p>
+          <div
+            class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 inline-block"
+          >
+            <p class="text-yellow-800 text-sm">
+              <i class="ri-information-line mr-2"></i>
+              <strong>Upozornění ke studentskému projektu:</strong> Toto je vzdělávací
+              projekt, tvůrci tohoto projektu nenesou žádné právní následky.
+            </p>
+          </div>
+          <p class="text-sm text-gray-500 mt-4">Naposledy aktualizováno: 5. září 2025</p>
+        </div>
+      </section>
+
+      <section class="py-12 bg-white border-b border-gray-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6">
+            Obsah
+          </h2>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <a
+                href="#introduction"
+                class="block text-primary hover:text-blue-600 transition-colors"
+                >1. Úvod</a
+              >
+              <a
+                href="#data-collection"
+                class="block text-primary hover:text-blue-600 transition-colors"
+                >2. Shromažďování dat</a
+              >
+              <a
+                href="#cookie-usage"
+                class="block text-primary hover:text-blue-600 transition-colors"
+                >3. Používání souborů cookie</a
+              >
+              <a
+                href="#gdpr-rights"
+                class="block text-primary hover:text-blue-600 transition-colors"
+                >4. Vaše práva podle GDPR</a
+              >
+            </div>
+            <div class="space-y-2">
+              <a
+                href="#data-retention"
+                class="block text-primary hover:text-blue-600 transition-colors"
+                >5. Zásady uchovávání dat</a
+              >
+              <a
+                href="#third-party"
+                class="block text-primary hover:text-blue-600 transition-colors"
+                >6. Integrace třetích stran</a
+              >
+              <a
+                href="#contact"
+                class="block text-primary hover:text-blue-600 transition-colors"
+                >7. Kontaktní informace</a
+              >
+              <a
+                href="#student-disclaimer"
+                class="block text-primary hover:text-blue-600 transition-colors"
+                >8. Prohlášení ke studentskému projektu</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="prose max-w-none">
+            <div id="introduction" class="mb-12">
+              <h2>1. Úvod</h2>
+              <p>
+                Vítejte v BookEasy, studentském maturitním projektu navrženém tak, aby
+                demonstroval moderní vývoj webových aplikací a postupy při nakládání s daty.
+                Tyto Zásady ochrany osobních údajů vysvětlují, jak shromažďujeme, používáme,
+                zveřejňujeme a chráníme vaše údaje při návštěvě našich webových stránek a
+                používání našeho rezervačního systému.
+              </p>
+              <p>
+                Používáním naší služby souhlasíte se shromažďováním a používáním
+                informací v souladu s těmito zásadami. Zavázali jsme se
+                chránit vaše soukromí a zajistit transparentnost v našich postupech
+                nakládání s daty.
+              </p>
+              <p>
+                Tyto Zásady ochrany osobních údajů jsou součástí našich Podmínek služby.
+                Používáním BookEasy souhlasíte s postupy popsanými v těchto zásadách.
+              </p>
+            </div>
+
+            <div id="data-collection" class="mb-12">
+              <h2>2. Shromažďování dat</h2>
+              <p>
+                Shromažďujeme několik typů informací od uživatelů a o uživatelích
+                naší služby, včetně informací, podle kterých vás lze
+                osobně identifikovat.
+              </p>
+
+              <h3>2.1 Informace, které poskytujete přímo</h3>
+              <p>
+                Shromažďujeme informace, které nám přímo poskytnete, jako jsou:
+              </p>
+              <ul>
+                <li>
+                  <strong>Údaje o účtu:</strong> Uživatelské jméno, e-mailová adresa,
+                  telefonní číslo a heslo při vytváření účtu.
+                </li>
+                <li>
+                  <strong>Údaje o rezervaci:</strong> Jméno, kontaktní údaje,
+                  preference služeb a podrobnosti o schůzce při provádění
+                  rezervací.
+                </li>
+                <li>
+                  <strong>Firemní údaje:</strong> Název firmy, adresa,
+                  provozní doba, poplatky nastavené majiteli firem.
+                </li>
+                <li>
+                  <strong>Komunikační data:</strong> Zprávy, zpětná vazba a
+                  dotazy na podporu, které nám zašlete.
+                </li>
+              </ul>
+
+              <h3>2.2 Informace, které shromažďujeme automaticky</h3>
+              <p>Když přistupujete k naší službě, můžeme automaticky shromažďovat:</p>
+              <ul>
+                <li>
+                  <strong>Údaje o používání:</strong> Navštívené stránky, čas strávený na
+                  stránkách, vzorce klikání a používání funkcí.
+                </li>
+                <li>
+                  <strong>Informace o zařízení:</strong> IP adresa, typ prohlížeče,
+                  operační systém a identifikátory zařízení.
+                </li>
+                <li>
+                  <strong>Údaje o poloze:</strong> Obecná geografická poloha
+                  na základě IP adresy (nikoli přesná poloha).
+                </li>
+                <li>
+                  <strong>Údaje o výkonu:</strong> Metriky výkonu systému
+                  a protokoly chyb pro vylepšení služby.
+                </li>
+              </ul>
+
+              <h3>2.3 Právní základ pro zpracování (GDPR)</h3>
+              <p>
+                Vaše osobní údaje zpracováváme na základě následujících právních
+                důvodů:
+              </p>
+              <ul>
+                <li>
+                  <strong>Souhlas:</strong> Když výslovně souhlasíte se zpracováním dat
+                  pro konkrétní účely.
+                </li>
+                <li>
+                  <strong>Plnění smlouvy:</strong> Za účelem poskytnutí rezervačních
+                  služeb, které jste si vyžádali.
+                </li>
+                <li>
+                  <strong>Oprávněné zájmy:</strong> Pro zlepšování našich služeb
+                  a zajištění bezpečnosti systému.
+                </li>
+                <li>
+                  <strong>Právní povinnost:</strong> Pro dodržení platných
+                  zákonů a předpisů.
+                </li>
+              </ul>
+            </div>
+
+            <div id="cookie-usage" class="mb-12">
+              <h2>3. Používání souborů cookie</h2>
+              <p>
+                Používáme soubory cookie a podobné sledovací technologie k vylepšení vašeho
+                zážitku na naší platformě. Tato část vysvětluje, co jsou soubory cookie,
+                jak je používáme a jaké máte ohledně nich možnosti.
+              </p>
+
+              <h3>3.1 Co jsou soubory cookie</h3>
+              <p>
+                Soubory cookie jsou malé textové soubory uložené ve vašem zařízení při
+                návštěvě našich webových stránek. Pomáhají nám pamatovat si vaše preference,
+                analyzovat návštěvnost webu a poskytovat personalizované zážitky.
+              </p>
+
+              <h3>3.2 Typy souborů cookie, které používáme</h3>
+              <ul>
+                <li>
+                  <strong>Nezbytné soubory cookie:</strong> Nutné pro základní funkčnost
+                  webu, včetně ověřování uživatelů a bezpečnostních funkcí.
+                </li>
+                <li>
+                  <strong>Výkonnostní soubory cookie:</strong> Pomáhají nám pochopit, jak
+                  návštěvníci interagují s naším webem tím, že shromažďují anonymní
+                  statistiky používání.
+                </li>
+                <li>
+                  <strong>Funkční soubory cookie:</strong> Pamatují si vaše preference
+                  a nastavení za účelem poskytování vylepšených funkcí.
+                </li>
+                <li>
+                  <strong>Analytické soubory cookie:</strong> Používané službou Google Analytics
+                  a podobnými službami ke sledování používání a výkonu webu.
+                </li>
+              </ul>
+
+              <h3>3.3 Správa souborů cookie</h3>
+              <p>
+                Nastavení souborů cookie můžete ovládat prostřednictvím předvoleb
+                svého prohlížeče. Zakázání některých souborů cookie však může omezit
+                vaši schopnost využívat některé funkce naší služby. Většina prohlížečů
+                vám umožňuje:
+              </p>
+              <ul>
+                <li>Zobrazit a smazat soubory cookie</li>
+                <li>Blokovat soubory cookie z konkrétních stránek</li>
+                <li>Blokovat soubory cookie třetích stran</li>
+                <li>Vymazat všechny soubory cookie při zavření prohlížeče</li>
+              </ul>
+
+              <h3>3.4 Soubory cookie třetích stran</h3>
+              <p>
+                Můžeme používat služby třetích stran, které nastavují své vlastní soubory cookie,
+                včetně Google Analytics pro analýzu webových stránek.
+              </p>
+            </div>
+
+            <div id="gdpr-rights" class="mb-12">
+              <h2>4. Vaše práva podle GDPR</h2>
+              <p>
+                Pokud jste obyvatelem Evropského hospodářského prostoru (EHP),
+                máte určitá práva na ochranu osobních údajů podle Obecného nařízení
+                o ochraně osobních údajů (GDPR).
+              </p>
+
+              <h3>4.1 Vaše práva na ochranu osobních údajů</h3>
+              <ul>
+                <li>
+                  <strong>Právo na přístup:</strong> Požádat o kopie vašich
+                  osobních údajů a informace o tom, jak jsou zpracovávány.
+                </li>
+                <li>
+                  <strong>Právo na opravu:</strong> Požádat o opravu
+                  nepřesných nebo neúplných osobních údajů.
+                </li>
+                <li>
+                  <strong>Právo na výmaz:</strong> Požádat o smazání vašich
+                  osobních údajů za určitých okolností.
+                </li>
+                <li>
+                  <strong>Právo na omezení zpracování:</strong> Požádat o omezení
+                  zpracování vašich osobních údajů.
+                </li>
+                <li>
+                  <strong>Právo na přenositelnost údajů:</strong> Požádat o přenos vašich
+                  údajů k jiné službě.
+                </li>
+                <li>
+                  <strong>Právo vznést námitku:</strong> Vznést námitku proti zpracování
+                  vašich osobních údajů.
+                </li>
+              </ul>
+
+              <h3>4.2 Uplatnění vašich práv</h3>
+              <p>
+                Chcete-li uplatnit kterékoli z těchto práv, kontaktujte nás pomocí
+                kontaktních informací uvedených v části 7. Na váš požadavek odpovíme do 30 dnů a
+                můžeme si vyžádat další informace k ověření vaší identity.
+              </p>
+            </div>
+
+            <div id="data-retention" class="mb-12">
+              <h2>5. Zásady uchovávání dat</h2>
+              <p>
+                Vaše osobní údaje uchováváme pouze po dobu nezbytně nutnou ke
+                splnění účelů, pro které byly shromážděny, a ke splnění
+                právních povinností, jak je uvedeno v našich Podmínkách služby.
+              </p>
+
+              <h3>5.1 Doby uchovávání</h3>
+              <ul>
+                <li>
+                  <strong>Údaje o účtu:</strong> Uchovávány po dobu trvání
+                  vašeho účtu plus 30 dní po jeho zrušení pro účely obnovy.
+                </li>
+                <li>
+                  <strong>Záznamy o rezervacích:</strong> Uchovávány po dobu 1 roku pro
+                  obchodní analytiku a řešení sporů.
+                </li>
+                <li>
+                  <strong>Záznamy o komunikaci:</strong> Uchovávány po dobu 1 roku
+                  pro zákaznický servis a dodržování předpisů.
+                </li>
+                <li>
+                  <strong>Technické protokoly:</strong> Uchovávány po dobu 6 měsíců pro
+                  monitorování bezpečnosti a výkonu.
+                </li>
+              </ul>
+
+              <h3>5.2 Bezpečné smazání</h3>
+              <p>
+                Jakmile údaje dosáhnou konce doby uchovávání, bezpečně je
+                smažeme nebo anonymizujeme pomocí standardních průmyslových metod.
+                Anonymizovaná data mohou být uchovávána neomezeně dlouho pro statistické a
+                výzkumné účely.
+              </p>
+
+              <h3>5.3 Právní požadavky</h3>
+              <p>
+                V některých případech můžeme být nuceni uchovávat údaje po delší
+                dobu, abychom vyhověli právním povinnostem, vyřešili spory nebo
+                vymáhali naše dohody. Pokud se takové okolnosti budou
+                vztahovat na vaše údaje, budeme vás informovat.
+              </p>
+            </div>
+
+            <div id="third-party" class="mb-12">
+              <h2>6. Integrace třetích stran</h2>
+              <p>
+                Naše služba se integruje s různými poskytovateli třetích stran za
+                účelem vylepšení funkčnosti. Tato část popisuje tyto integrace
+                a jejich dopady na soukromí.
+              </p>
+
+              <h3>6.1 Poskytovatelé služeb</h3>
+              <ul>
+                <li>
+                  <strong>Google Analytics:</strong> Analýza návštěvnosti webu
+                  a chování uživatelů.
+                </li>
+                <li>
+                  <strong>Poskytovatelé cloudového hostingu:</strong> Bezpečné ukládání dat a
+                  infrastruktura služeb.
+                </li>
+                <li>
+                  <strong>E-mailové služby:</strong> Pro oznámení
+                  a komunikaci.
+                </li>
+              </ul>
+
+              <h3>6.2 Postupy sdílení dat</h3>
+              <p>
+                Osobní údaje sdílíme s třetími stranami pouze tehdy, je-li to nezbytné pro
+                poskytování našich služeb nebo pokud to vyžaduje zákon. Všichni poskytovatelé
+                z řad třetích stran jsou vybíráni na základě jejich závazku k ochraně dat.
+              </p>
+
+              <h3>6.3 Mezinárodní přenosy</h3>
+              <p>
+                Někteří naši poskytovatelé služeb se mohou nacházet mimo EHP.
+                Při mezinárodním přenosu dat zajišťujeme odpovídající
+                ochranu prostřednictvím příslušných záruk.
+              </p>
+
+              <h3>6.4 Zásady ochrany osobních údajů třetích stran</h3>
+              <p>
+                Doporučujeme vám, abyste si prostudovali zásady ochrany osobních údajů našich
+                poskytovatelů z řad třetích stran, abyste pochopili, jak nakládají s vašimi daty.
+                Neneseme odpovědnost za postupy ochrany soukromí těchto
+                externích služeb.
+              </p>
+            </div>
+
+            <div id="contact" class="mb-12">
+              <h2>7. Kontaktní informace</h2>
+              <p>
+                Máte-li dotazy týkající se těchto Zásad ochrany osobních údajů nebo si přejete
+                uplatnit svá práva na ochranu dat, kontaktujte nás pomocí
+                níže uvedených informací.
+              </p>
+
+              <div class="bg-gray-50 p-6 rounded-lg">
+            <div class="space-y-4">
+              <div class="flex items-start space-x-3">
+                <div class="w-6 h-6 flex items-center justify-center">
+                  <i class="ri-mail-line text-primary"></i>
+                </div>
+                <div>
+                  <p class="font-medium text-gray-900">E-mailová podpora</p>
+                  <p class="text-gray-700">{$supportMail}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="text-gray-700 mt-4">
+            Snažíme se odpovídat na všechny dotazy co nejrychleji.
+          </p>
+            </div>
+
+            <div id="student-disclaimer" class="mb-12">
+              <h2>8. Prohlášení ke studentskému projektu</h2>
+              <p>
+                <strong>Důležitý vzdělávací kontext:</strong> BookEasy je
+                vyvíjen jako absolventský projekt v oboru informačních technologií za účelem
+                demonstrace moderních postupů vývoje webových aplikací,
+                nakládání s daty a rámců pro soulad se zásadami ochrany soukromí.
+              </p>
+
+              <h3>8.1 Akademický účel</h3>
+              <p>
+                Tento projekt slouží vzdělávacím účelům a je navržen tak, aby
+                ukázal:
+              </p>
+              <ul>
+                <li>Implementaci postupů ochrany osobních údajů v souladu s GDPR</li>
+                <li>Moderní bezpečnostní opatření pro webové aplikace</li>
+                <li>Návrh uživatelské zkušenosti pro rezervační systémy</li>
+                <li>Integraci se službami třetích stran a API</li>
+                <li>Responzivní design a standardy přístupnosti</li>
+              </ul>
+
+              <h3>8.2 Omezení nakládání s daty</h3>
+              <p>
+                Ačkoli pro demonstrační účely implementujeme standardní průmyslová
+                opatření pro ochranu soukromí a bezpečnost, mějte prosím na paměti:
+              </p>
+              <ul>
+                <li>
+                  <strong>Simulované prostředí:</strong> Tento systém je
+                  určen pro vzdělávací ukázky, nikoli pro komerční použití.
+                </li>
+                <li>
+                  <strong>Testovací data:</strong> Jakákoli zadaná data by měla být
+                  považována pouze za testovací.
+                </li>
+                <li>
+                  <strong>Omezená podpora:</strong> Podpora je poskytována v rámci možností
+                  jako součást vzdělávacího procesu.
+                </li>
+                <li>
+                  <strong>Akademický harmonogram:</strong> Projekt může být po
+                  období akademického hodnocení ukončen.
+                </li>
+                <li>
+                  <strong>Žádná odpovědnost:</strong> Jelikož jde o studentský projekt, neneseme
+                  právní odpovědnost za problémy s nakládáním s daty.
+                </li>
+              </ul>
+
+              <h3>8.3 Uplatnění v reálném světě</h3>
+              <p>
+                Postupy ochrany soukromí a technické implementace demonstrované
+                v tomto projektu vycházejí ze standardů reálného světa a mohly by být
+                po příslušných úpravách a profesionálním dohledu přizpůsobeny
+                pro komerční použití.
+              </p>
+
+              <div
+                class="bg-yellow-50 border border-yellow-200 rounded-lg p-6 mt-6"
+              >
+                <h4 class="font-semibold text-yellow-800 mb-2">
+                  Pouze pro vzdělávací účely
+                </h4>
+                <p class="text-yellow-700 text-sm">
+                  Tento projekt je vytvořen pouze pro vzdělávací účely. Tvůrci
+                  nenesou žádnou právní odpovědnost za problémy s nakládáním s daty nebo
+                  ochranou soukromí, které mohou vzniknout používáním této služby.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-12 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">Aktualizace zásad</h2>
+          <p class="text-gray-600 mb-6">
+            Tyto Zásady ochrany osobních údajů můžeme čas od času aktualizovat, abychom zohlednili
+            změny v našich postupech nebo právních požadavcích. Na jakékoli podstatné změny
+            vás upozorníme zveřejněním aktualizovaných zásad na této stránce
+            a úpravou data "Naposledy aktualizováno".
+          </p>
+          <p class="text-sm text-gray-500">
+            V případě významných změn, které ovlivní vaše práva, poskytneme
+            dodatečné oznámení prostřednictvím e-mailu nebo výrazných upozornění na webu.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-gray-900 text-white py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-4 gap-8">
+          <div>
+            <div class="font-['Pacifico'] text-2xl text-primary mb-4">
+              BookEasy
+            </div>
+            <p class="text-gray-400 mb-4">
+              Bezplatný rezervační systém pro malé podniky. Vytvořeno jako studentský
+              maturitní projekt.
+            </p>
+            <div
+              class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-medium inline-block"
+            >
+              🎓 Studentský projekt
+            </div>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">Právní informace</h4>
+            <ul class="space-y-2 text-gray-400">
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Zásady ochrany osobních údajů</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://readdy.ai/home/f539d99b-3226-43cf-84f6-ad274d3f5e52/69c334c3-02e5-41a6-b2bf-73bbc622260c"
+                  data-readdy="true"
+                  class="hover:text-white transition-colors"
+                  >Podmínky služby</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Soulad s GDPR</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">Podpora</h4>
+            <ul class="space-y-2 text-gray-400">
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Kontaktujte nás</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Žádosti o data</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">Propojení</h4>
+            <ul class="space-y-2 text-gray-400">
+              <li>
+                <a
+                  href="https://readdy.ai/home/f539d99b-3226-43cf-84f6-ad274d3f5e52/0ee4f4ed-aa6e-419d-8031-ffda6e7fb584"
+                  data-readdy="true"
+                  class="hover:text-white transition-colors"
+                  >Hlavní webové stránky</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center"
+        >
+          <p class="text-gray-400">
+            © 2025 BookEasy. Vytvořeno s ❤️ jako studentský maturitní projekt.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <button
+      id="backToTop"
+      class="fixed bottom-8 right-8 bg-primary text-white w-12 h-12 rounded-full shadow-lg hover:bg-blue-600 transition-all duration-300 opacity-0 invisible"
+    >
+      <i class="ri-arrow-up-line ri-xl"></i>
+    </button>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const backToTopBtn = document.getElementById("backToTop");
+        const scrollThreshold = 300;
+
+        function toggleBackToTopButton() {
+          if (window.scrollY > scrollThreshold) {
+            backToTopBtn.classList.remove("opacity-0", "invisible");
+            backToTopBtn.classList.add("opacity-100", "visible");
+          } else {
+            backToTopBtn.classList.add("opacity-0", "invisible");
+            backToTopBtn.classList.remove("opacity-100", "visible");
+          }
+        }
+
+        function scrollToTop() {
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+          });
+        }
+
+        window.addEventListener("scroll", toggleBackToTopButton);
+        backToTopBtn.addEventListener("click", scrollToTop);
+
+        // Plynulé scrollování pro kotvy (anchor links)
+        const links = document.querySelectorAll('a[href^="#"]');
+        links.forEach((link) => {
+          link.addEventListener("click", function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute("href");
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+              const offsetTop = targetElement.offsetTop - 80;
+              window.scrollTo({
+                top: offsetTop,
+                behavior: "smooth",
+              });
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
